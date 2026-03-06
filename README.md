@@ -7,12 +7,12 @@
   <h2 align="center">Geometry Dash</h2>
 
   <p align="center">
-    Short description of the game.
+    Geometry Dash is a rythm platformer game, where you as a square jump, fly, and several other ways move to avoid obstacles, which are conveniently placed on the beat of the song.
     <br />
     <strong>Original game : </strong>
-    <a href="https://www.google.be/"><strong>General info »</strong></a>
+    <a href="https://en.wikipedia.org/wiki/Geometry_Dash"><strong>General info »</strong></a>
     ·
-    <a href="https://www.google.be/"><strong>Youtube video »<strong></a>
+    <a href="https://www.youtube.com/watch?v=ttxZNV9pSzs"><strong>Youtube video »<strong></a>
     <br />
     <br />
   </p>
@@ -46,12 +46,12 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
-TODO: add screenshot 
+![202603~1](https://github.com/user-attachments/assets/dd2549ab-3cfb-400c-9092-a461cb643ea8)
 
 Here's why:
-TODO: describe why you chose this game 
-* reason 1
-* reason .. 
+* I grew up playing this.
+* It looks like a cool challenge for visuals.
+* It was the only option I had.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -61,16 +61,18 @@ TODO: describe why you chose this game
 This section gives a clear and detailed overview of which parts of the original game I planned to make.
 
 ### The minimum I will most certainly develop:
-* .. 
-* .. 
+* The correct physics so the movement feels right.
+* The collectible coins
+* The progress bar
+* The automatic retry
 
 ### What I will probably make as well:
-* .. 
-* .. 
+* The exact visuals
+* A pause menu
 
 ### What I plan to create if I have enough time left:
-* .. 
-* .. 
+* A more efficient collider class for all the different tiles
+* Another level
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
