@@ -1,0 +1,60 @@
+begin player()
+
+- m_Position : Vector2f
+- m_Velocity : Vector2f
+- m_FloorPosition : float { query }
+- m_Speed : float
+- m_JumpPower : float { query }
+- m_Radius : float { query }
+- m_RotationSpeed : float { query }
+- m_CurrentAngle : float
+- m_IsJumping : bool
+- m_pTexture : Texture*
+- m_pInput : Input*
+- m_JumpKey : SDL_Scancode { query }
+
++ Player(Vector2f)
++ Player(float, float)
++ IsColliding(Rectf) : bool { query }
++ GetShape() : Circlef { query }
++ Draw() : void { query }
++ Update(float) : void
++ ~Player()
+
+- HandleGravity(float) : void
+- HandleRotation(float) : void
+- HandleMovement(float) : void
+- IsOnFloor() : bool { query }
+
+end
+
+begin obstacle()
+
+- m_Position : Vector2f
+- m_Vertices : vector<Vector2f>
+- m_HitInfo : HitInfo
+
++ Obstacle(Vector2f)
++ Obstacle(float, float)
++ IsColliding(Player*) : bool
++ Draw() : void { query }
++ Update(float) : void
++ ~Obstacle()
+
+end
+
+begin orb()
+
+- m_Position : Vector2f
+- __m_ActivateKey__ : SDL_Scancode { query }
+- m_pSprite : Sprite*
+
++ Orb(Vector2f, Sprite*)
++ Draw() : void { query }
++ Update(float) : void
++ ~Orb()
+
+- HandleInput() : void
+- ExectuteEffect() : virtual void
+
+end
