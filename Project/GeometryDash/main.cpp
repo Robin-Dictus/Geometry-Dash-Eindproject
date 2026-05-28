@@ -11,6 +11,8 @@ int SDL_main(int argv, char** args)
 	srand(static_cast<unsigned int>(time(nullptr)));
 
 	StartHeapControl();
+	
+	SDL_GL_SetSwapInterval(1);
 
 	Game* pGame{ new Game{ Window{ "Geometry Dash - Fingerdash - Dictus, Robin - 1DAE26", 1000.f , 500.f } } };
 	pGame->Run();

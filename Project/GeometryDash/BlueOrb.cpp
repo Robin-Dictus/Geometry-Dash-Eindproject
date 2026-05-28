@@ -9,33 +9,26 @@ int BlueOrb::m_NumInstances{};
 Texture* BlueOrb::m_pTexture{ nullptr };
 
 BlueOrb::BlueOrb(const Vector2f& position, Texture* texture, Level* level)
-	: BlueOrb::JumpOrb(position, 450.f)
+	: BlueOrb::JumpOrb(position, level, texture)
 {
 	m_pTexture = texture;
 	SetLevel(level);
+	SetTargetHeight(m_TargetHeight, m_TargetHeight, m_TargetHeight);
 	++m_NumInstances;
 	m_pPlayer = GetLevel()->GetPlayer();
+
+	const Color4f cyan{ 0.f, 1.f, 1.f, 1.f };
+	GetParticleSystem().SetColor(cyan);
 }
 
 BlueOrb::~BlueOrb()
 {
-	--m_NumInstances;
-
-	if (m_NumInstances == 0)
-	{
-		delete m_pTexture;
-	}
 }
 
 void BlueOrb::ExecuteEffect()
 {
 	m_pPlayer->SetGravityFlipped(!m_pPlayer->IsGravityFlipped());
-	int direction{ -1 };
-
-	if (m_pPlayer->IsGravityFlipped())
-	{
-		direction = 1;
-	}
-
-	m_pPlayer->Jump(GetJumpPower() * direction);
+	m_pPlayer->Jump(-GetJumpPower());
+	
+	m_pPlayer->GetCurrentGameMode()->BlockJumpOnHold();
 }

@@ -6,21 +6,19 @@
 
 int RedOrb::m_NumInstances{};
 
-RedOrb::RedOrb(const Vector2f& position, Texture* texture)
-	:
-	RedOrb::JumpOrb(position, 922.5f)
+RedOrb::RedOrb(const Vector2f& position, Texture* texture, Level* pLevel)
+	: RedOrb::JumpOrb(position, pLevel, texture)
 {
 	++m_NumInstances;
 	
 	m_pTexture = texture;
+
+	SetTargetHeight(m_TargetHeight, 3.1f, 3.9f);
+
+	const Color4f redOrange{ 1.f, 0.5f, 0.f, 1.f };
+	GetParticleSystem().SetColor(redOrange);
 }
 
 RedOrb::~RedOrb()
 {
-	--m_NumInstances;
-
-	if (m_NumInstances == 0)
-	{
-		delete m_pTexture;
-	}
 }

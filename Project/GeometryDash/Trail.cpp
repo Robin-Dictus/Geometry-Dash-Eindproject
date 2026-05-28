@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Trail.h"
 #include "utils.h"
+#include "Camera.h"
 #include <iostream>
 
 Trail::Trail(float thickness, const Color4f& color)
@@ -11,30 +12,68 @@ Trail::Trail(float thickness, const Color4f& color)
 
 void Trail::Update(float velocity)
 {
-    m_CurrentLineStart.x -= velocity;
+}
 
-    for (Line& line : m_PastTrailLines)
-    {
-        line.start.x -= velocity;
-        line.end.x -= velocity;
-    }
+void Trail::Draw(const Vector2f& position, bool scaleDown) const
+{
+    DrawPastLines(position, scaleDown);
 
-    if (!m_PastTrailLines.empty() && m_PastTrailLines.front().end.x < 0.f)
+    DrawOpacityLines(position, scaleDown);
+}
+
+void Trail::DrawPastLines(const Vector2f& position, bool scaleDown) const
+{
+    for (const Line& line : m_PastTrailLines)
     {
-        m_PastTrailLines.erase(m_PastTrailLines.begin());
+        if (scaleDown)
+        {
+            const float maxDistance{ 250.f };
+
+            const float distance{ position.x - line.start.x };
+
+            const float opacity{ 1 - (distance / maxDistance) };
+
+            utils::SetColor(Color4f{ m_Color.r, m_Color.g, m_Color.b, opacity });
+
+            if (opacity > 0.1f)
+            {
+                utils::DrawLine(line.start, line.end, m_Thickness * opacity);
+            }
+        }
+
+        else
+        {
+            utils::SetColor(m_Color);
+
+            utils::DrawLine(line.start, line.end, m_Thickness);
+        }
     }
 }
 
-void Trail::Draw(const Vector2f& position) const
+void Trail::DrawOpacityLines(const Vector2f& position, bool scaleDown) const
 {
-    utils::SetColor(Color4f{ 1.f, 1.f, 0.f, 1.f });
-
-    for (const Line& line : m_PastTrailLines)
+    if (scaleDown)
     {
-        utils::DrawLine(line.start, line.end, m_Thickness / (line.start.Distance(position) / 100.f));
+        const float maxDistance{ 250.f };
+
+        const float distance{ position.x - m_CurrentLineStart.x };
+
+        const float opacity{ 1 - (distance / maxDistance) };
+
+        utils::SetColor(Color4f{ m_Color.r, m_Color.g, m_Color.b, opacity });
+        utils::DrawLine(m_CurrentLineStart, position, m_Thickness * opacity);
     }
 
-    utils::DrawLine(m_CurrentLineStart, position, m_Thickness / (m_CurrentLineStart.Distance(position) / 100.f));
+    else
+    {
+        utils::SetColor(m_Color);
+        utils::DrawLine(m_CurrentLineStart, position, m_Thickness);
+    }
+}
+
+void Trail::Clear()
+{
+    m_PastTrailLines.clear();
 }
 
 void Trail::StartNewSegment(const Vector2f& position)
@@ -45,7 +84,7 @@ void Trail::StartNewSegment(const Vector2f& position)
     m_CurrentLineStart = position;
 }
 
-void Trail::ClearTrail(const Vector2f& position)
+void Trail::Reset(const Vector2f& position)
 {
     m_CurrentLineStart = position;
 }

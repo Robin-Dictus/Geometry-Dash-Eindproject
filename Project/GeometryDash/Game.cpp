@@ -1,7 +1,6 @@
 #include "pch.h"
 #include "Game.h"
 #include "Sprite.h"
-#include "Mouse.h"
 #include <iostream>
 
 Game::Game( const Window& window ) 
@@ -17,9 +16,12 @@ Game::~Game( )
 
 void Game::Initialize()
 {
+	m_IsLoading = true;
+
 	m_pBgTexture = new Texture{ "bg.png" };
 
-	m_pPlayer = new Player{ BaseGame::GetViewPort().width * 0.2f, 225.f };
+	m_pPlayer = new Player{ BaseGame::GetViewPort().width * 0.2f, 125.f };
+	
 	m_pBackground = new Background{ m_pPlayer, m_pBgTexture };
 
 	m_Level = new Level
@@ -27,225 +29,83 @@ void Game::Initialize()
 		m_pPlayer
 	};
 
-	//m_Level->SetWidthHeight(BaseGame::GetViewPort().width, BaseGame::GetViewPort().height);
-	//m_Level->SetCellSize(BaseGame::GetViewPort().height / 11.f);
+	m_Camera = new Camera{ BaseGame::GetViewPort().width, BaseGame::GetViewPort().height };
 
-	m_pSpikeTexture = new Texture{ "Obstacles/spike.png" };
-	//m_pYellowPadTexture = new Texture{ "yellow pad.png" };
+	m_pForegroundManager	= new ForegroundManager{ m_Level };
+	m_pObstacleManager		= new ObstacleManager{ m_Level };
+	m_pPlatformManager		= new PlatformManager{ m_Level };
+	m_pOrbManager			= new OrbManager{ m_Level };
+	m_pPadManager			= new PadManager{ m_Level };
+	m_pPortalManager		= new PortalManager{ m_Level };
+	m_pTriggerManager		= new TriggerManager{ m_Level, m_pBackground, m_Camera };
+	m_pSpeedTriggerManager	= new SpeedTriggerManager{ m_Level };
 
-	//Sprite* m_pOrbSprite = new Sprite
-	//{
-	//	"Yellow Orb.png",
-	//	1,
-	//	1,
-	//	1.f
-	//};
+	m_HasAlmostLoaded = true;
 
-	//Sprite* m_pBlueSprite = new Sprite
-	//{
-	//	"Blue Orb.png",
-	//	1,
-	//	1,
-	//	1.f
-	//};
-	//
-
-	//Sprite* m_pGreenSprite = new Sprite
-	//{
-	//	"Green Orb.png",
-	//	1,
-	//	1,
-	//	1.f
-	//};
-	//
-	//m_pBlackOrb = new BlackOrb
-	//{
-	//	Vector2f{ 560.f, 200.f },
-	//	m_pOrbSprite,
-	//	m_Level
-	//};
-
-	/*m_pFirstOrb = new YellowOrb
-	{
-		Vector2f{ 560.f, 150.f },
-		m_pOrbSprite,
-		m_Level
-	};
+	//m_pGreenOrb = new GreenOrb{ Vector2f{ 3600.f, 200.f }, m_pGreenOrbTexture, m_Level };
+	//m_Level->AddOrb(m_pGreenOrb);
 	
-	m_pSecondOrb = new YellowOrb
-	{
-		Vector2f{ 800.f, 250.f },
-		m_pOrbSprite,
-		m_Level
-	};
-	
-	
-	m_pBlueOrb = new BlueOrb
-	{
-		Vector2f{ 1700.f, 200.f },
-		m_pBlueSprite,
-		m_Level,
-		m_pPlayer
-	};
-	
-	m_pBlueOrb2 = new BlueOrb
-	{
-		Vector2f{ 1800.f, 450.f },
-		m_pBlueSprite,
-		m_Level,
-		m_pPlayer
-	};
-	
-	
-	m_pGreenOrb = new GreenOrb
-	{
-		Vector2f{ 2000.f, 200.f },
-		m_pGreenSprite,
-		m_Level,
-		m_pPlayer
-	};
-	*/
-	//const float aspectRatio{ m_pYellowPadTexture->GetWidth() / m_pYellowPadTexture->GetHeight() };
-
-	//m_pFirstPad = new YellowPad
-	//{
-	//	Vector2f{ 800.f + 500.f, 275.f + 50.f / aspectRatio },
-	//	m_Level,
-	//	m_pYellowPadTexture
-	//};
-
-	//m_Level->AddPad(m_pFirstPad);
-
-	AddObstacles();
-	
-
-	m_pPlatformTiles = new Texture{ "platform tiles 1.png" };
-	m_pFloorTexture = new Texture{ "floor.png" };
-
-	std::vector<std::vector<char>> grid
-	{
-		{ 'M', 'M' },
-		{ 'M', 'M' }
-	};
-
-	//std::reverse(grid.begin(), grid.end());
-
-	m_FirstPlatform = new Platform{ 2, 2, Vector2f{ 1960.f, 100.f } };
-	m_pFloorPlatform = new Platform{ 1000, 4, Vector2f{ 0.f, -100.f }, m_pFloorTexture };
-	m_pFloorPlatform->SetActive(false);
-
-	//m_SecondPlatform = new Platform{ 20, 2, Vector2f{ 2060.f, 400.f } };
-
-	m_FirstPlatform->GetGrid()->SetGrid(grid, m_pPlatformTiles);
-	//m_SecondPlatform->GetGrid()->SetGrid(grid);
-
-	//m_Level->AddOrb(m_pBlackOrb);
-	////m_Level->AddOrb(m_pFirstOrb);
-	////m_Level->AddOrb(m_pSecondOrb);
-	////m_Level->AddOrb(m_pBlueOrb);
-	////m_Level->AddOrb(m_pBlueOrb2);
-	////m_Level->AddOrb(m_pGreenOrb);
-	////
-	m_FirstPlatform->CreateRect();
-	m_pFloorPlatform->CreateRect();
-	//m_SecondPlatform->CreatePolygon();
-
-	m_Level->AddPlatform(m_FirstPlatform);
-	m_Level->AddPlatform(m_pFloorPlatform);
-
-	//m_Level->AddPlatform(m_SecondPlatform);
-}
-
-void Game::AddObstacles()
-{
-	const Vector2f spikeStart{ 900.f, 100.f };
-
-	for (int iterator{ 0 }; iterator < 3; ++iterator)
-	{
-		Spike* spike = new Spike
-		{
-			Vector2f{ spikeStart.x , spikeStart.y + Level::GetCellSize() * iterator }
-		};
-
-		spike->SetTexture(m_pSpikeTexture);
-
-		m_Level->AddObstacle(spike);
-	}
-
-
-	Spike* spike = new Spike
-	{
-		Vector2f{ spikeStart.x , spikeStart.y + Level::GetCellSize() * 2 + Level::GetCellSize() * 0.6f }
-	};
-
-	spike->SetTexture(m_pSpikeTexture);
-
-	m_Level->AddObstacle(spike);
 }
 
 void Game::Cleanup( )
 {
-	//delete m_FirstPlatform;
-	delete m_pSpikeTexture;
-	delete m_pFloorTexture;
-	//delete m_pYellowPadTexture;
+	delete m_Camera;
+	delete m_pObstacleManager;
+	delete m_pPlatformManager;
+	delete m_pOrbManager;
+	delete m_pPadManager;
+	delete m_pPortalManager;
+	delete m_pTriggerManager;
+	delete m_pSpeedTriggerManager;
+	delete m_pForegroundManager;
 
 	delete m_Level;
 	m_Level = nullptr;
 
-	delete m_pCubeTexture;
 	delete m_pBackground;
 	delete m_pPlayer;
-
-	delete m_pPlatformTiles;
 }
 
 void Game::Update( float elapsedSec )
 {
-	if (m_pPlayer->GetInput()->GetKeyDown(SDL_SCANCODE_Q))
+	if (m_IsLoading || m_HasAlmostLoaded)
 	{
-		int nextMode{ static_cast<int>(m_pPlayer->GetCurrentMode()) + 1 };
-		
-		if (nextMode >= 4)
-		{
-			m_pPlayer->ChangeMode(Player::Mode::Cube);
-		}
+		m_ExtraLoadTimer += elapsedSec;
 
-		else
+		if (m_ExtraLoadTimer >= m_ExtraLoadTimeDelay)
 		{
-			m_pPlayer->ChangeMode(static_cast<Player::Mode>(nextMode));
+			m_Level->Reset();
+			m_IsLoading = false;
+			m_HasAlmostLoaded = false;
 		}
 	}
 
-	if (m_pPlayer->GetInput()->GetKeyDown(SDL_SCANCODE_R))
+	else
 	{
-		m_pBackground->SetThemeColor(Color4f{ 1.f, 0.f, 0.f, 1.f }, 0.5f);
-	}
+		if (!m_pPlayer->HasWon())
+		{
+			m_Camera->Update(elapsedSec);
+		}
+		m_Level->Update(elapsedSec);
+		m_pPlayer->Update(elapsedSec);
+		m_pBackground->Update(elapsedSec);
 
-	if (m_pPlayer->GetInput()->GetKeyDown(SDL_SCANCODE_G))
-	{
-		m_pBackground->SetThemeColor(Color4f{ 0.f, 1.f, 0.f, 1.f }, 0.5f);
+		m_pPlayer->GetInput()->Update();
 	}
-	
-	if (m_pPlayer->GetInput()->GetKeyDown(SDL_SCANCODE_B))
-	{
-		m_pBackground->SetThemeColor(Color4f{ 0.f, 0.f, 1.f, 1.f }, 0.5f);
-	}
-
-	m_pPlayer->Update(elapsedSec);
-	m_pBackground->Update(elapsedSec);
-
-	m_Level->Update(elapsedSec);
 }
 
 void Game::Draw( ) const
 {
-	ClearBackground( );
-	m_pBackground->Draw();
-	m_pPlayer->Draw();
-	m_Level->Draw();
+	if (!m_IsLoading && !m_HasAlmostLoaded)
+	{
+		ClearBackground();
 
-	//utils::FillRect(m_Cube.GetPosition(), 50.f, 50.f);
+		m_pBackground->Draw();
+		m_Camera->Aim(1000, 200.f, m_pPlayer->GetShape().center);
+		m_Level->Draw();
+
+		m_Camera->Reset();
+	}
 }
 
 void Game::ProcessKeyDownEvent( const SDL_KeyboardEvent & e )
@@ -273,24 +133,19 @@ void Game::ProcessKeyUpEvent( const SDL_KeyboardEvent& e )
 
 void Game::ProcessMouseMotionEvent( const SDL_MouseMotionEvent& e )
 {
-	Mouse::POSITION = Vector2f
-	{
-		static_cast<float>(e.x),
-		static_cast<float>(e.y)
-	};
 	//std::cout << "MOUSEMOTION event: " << e.x << ", " << e.y << std::endl;
 }
 
 void Game::ProcessMouseDownEvent( const SDL_MouseButtonEvent& e )
 {
 	//m_pInput->SetMouseButtonDown(e.button, true);
-	//m_pPlayer->GetInput()->SetMouseButtonDown(e.button, true);
+	m_pPlayer->GetInput()->SetMouseButtonDown(e.button, true);
 }
 
 void Game::ProcessMouseUpEvent( const SDL_MouseButtonEvent& e )
 {
 	//m_pInput->SetMouseButtonDown(e.button, false);
-	//m_pPlayer->GetInput()->SetMouseButtonDown(e.button, false);
+	m_pPlayer->GetInput()->SetMouseButtonDown(e.button, false);
 }
 
 void Game::ClearBackground( ) const

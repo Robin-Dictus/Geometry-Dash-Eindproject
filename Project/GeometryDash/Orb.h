@@ -1,7 +1,9 @@
 #pragma once
 #include "Input.h"
 #include "Vector2f.h"
+#include "RoundParticleSystem.h"
 
+class RoundParticleSystem;
 class Level;
 
 class Sprite;
@@ -11,7 +13,7 @@ class Orb
 {
 public:
 	Orb(const Vector2f& position, Texture* texture);
-	~Orb();
+	virtual ~Orb();
 
 	Vector2f GetPosition() const;
 
@@ -20,8 +22,8 @@ public:
 
 	void Reset();
 
-	void Draw() const;
-	void Update(float deltaTime);
+	virtual void Draw() const;
+	virtual void Update(float deltaTime = 0.f);
 
 protected:
 	void SetTexture(Texture* texture);
@@ -31,22 +33,29 @@ protected:
 	Level* GetLevel() const;
 	
 	virtual void ExecuteEffect();
+	virtual void HandleInput();
+
+	RoundParticleSystem& GetParticleSystem();
 
 	void DeleteTexture();
+
+	void DrawParticles() const;
+	void UpdateRotation(float deltaTime);
 
 private:
 	Texture* m_pTexture{};
 	Level* m_pLevel{};
 
 	Vector2f m_Position{};
+	RoundParticleSystem m_ParticleSystem{};
+	
+	float m_CurrentAngle{};
+	const float m_RotationSpeed{ 400.f };
 
-	Input* m_pInput{};
 	static const SDL_Scancode m_ActivateKey{ SDL_SCANCODE_SPACE };
 	static float m_Radius;
 
 	bool m_IsTriggered{};
 	float m_OffsetToCamX{};
 	float m_OffsetToCamY{};
-
-	void HandleInput();
 };

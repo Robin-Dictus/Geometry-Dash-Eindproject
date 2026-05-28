@@ -4,22 +4,15 @@
 #include "Texture.h"
 #include <iostream>
 
-int YellowOrb::m_NumInstances{};
-Texture* YellowOrb::m_pTexture{};
-
-YellowOrb::YellowOrb(const Vector2f& position, Texture* texture)
-	:
-	YellowOrb::JumpOrb(position, 472.5f)
+YellowOrb::YellowOrb(const Vector2f& position, Texture* texture, Level* pLevel)
+	: YellowOrb::JumpOrb(position, pLevel, texture)
 {
-	++m_NumInstances;
+	const Color4f yellow{ 1.f, 1.f, 0.f, 1.f };
+	GetParticleSystem().SetColor(yellow);
+
+	SetTargetHeight(m_TargetHeight, 1.7f, 2.f);
 }
 
 YellowOrb::~YellowOrb()
 {
-	--m_NumInstances;
-
-	if (m_NumInstances == 0)
-	{
-		delete m_pTexture;
-	}
 }

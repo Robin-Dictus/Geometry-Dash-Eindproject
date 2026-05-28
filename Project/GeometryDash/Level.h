@@ -5,9 +5,15 @@
 #include "Platform.h"
 #include "Orb.h"
 #include "Texture.h"
+#include "Portal.h"
+#include "SoundStream.h"
+#include "WavePlatform.h"
 #include <vector>
 
 class Pad;
+class Trigger;
+class PlayerSpeedModifier;
+class ForegroundColor;
 
 class Level final
 {
@@ -20,7 +26,12 @@ public:
 	void AddObstacle(Obstacle* obstacle);
 	void AddOrb(Orb* orb);
 	void AddPlatform(Platform* platform);
+	void AddWavePlatform(WavePlatform* wavePlatform);
 	void AddPad(Pad* pad);
+	void AddPortal(Portal* portal);
+	void AddTrigger(Trigger* trigger);
+	void AddSpeedTrigger(PlayerSpeedModifier* trigger);
+	void AddForegroundColor(ForegroundColor* color);
 
 	static void SetColor(const Color4f& color);
 	void SetColor(float r, float g, float b);
@@ -32,6 +43,14 @@ public:
 	static Color4f GetColor();
 	Player* GetPlayer();
 
+	void KillPlayer();
+
+	SoundStream* GetBgMusic() const;
+
+	std::vector<Obstacle*> GetObstacles() const;
+	std::vector<Platform*> GetPlatforms() const;
+	std::vector<ForegroundColor*> GetForegrounds() const;
+
 	void Update(float deltaTime);
 	void Draw() const;
 
@@ -41,11 +60,19 @@ private:
 
 	const float m_MinCollisionDist{ 50.f };
 
-	std::vector<Obstacle*> m_pObstacleVector{};
+	std::vector<Obstacle*> m_ObstacleVector{};
 	std::vector<Orb*> m_pOrbVector{};
 	std::vector<Pad*> m_pPadVector{};
-	std::vector<Platform*> m_pPlatformVector{};
+	std::vector<Platform*> m_PlatformVector{};
+	std::vector<WavePlatform*> m_WavePlatformVector{};
+	std::vector<Portal*> m_pPortalVector{};
+	std::vector<Trigger*> m_pTriggerVector{};
+	std::vector<PlayerSpeedModifier*> m_pPlayerSpeedModifierVector{};
+	std::vector<ForegroundColor*> m_ForegroundColors{};
 
+	SoundStream* m_BgMusic{ new SoundStream{ "fingerdash.mp3" } };
+
+	static const Color4f m_StartColor;
 	static Color4f m_CurrentColor;
 
 	float m_WindowWidth{};
@@ -53,16 +80,25 @@ private:
 
 	static float m_GridCellSize;
 
+	bool IsOnScreen(const Rectf& platformRect) const;
+	bool IsOnScreen(const std::vector<Vector2f> vertices) const;
+
 	void UpdateObstacles(float deltaTime);
 	void UpdateOrbs(float deltaTime);
 	void UpdatePlatforms(float deltaTime);
-	void UpdatePads();
+	void UpdateWavePlatforms();
+	void UpdatePortals(float deltaTime);
+	void UpdatePads(float deltaTime);
+	void UpdateTriggers(float deltaTime);
+	void UpdatePlayerSpeedModifiers();
+	void UpdateForegrounds(float deltaTime);
 
-	void DrawBackground() const;
 	void DrawObstacles() const;
 	void DrawOrbs() const;
 	void DrawPlatforms() const;
+	void DrawWavePlatforms() const;
+	void DrawPortals() const;
 	void DrawPads() const;
-
+	void DrawPlayerSpeedModifiers() const;
 };
 

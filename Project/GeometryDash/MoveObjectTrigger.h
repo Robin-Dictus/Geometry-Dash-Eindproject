@@ -1,0 +1,26 @@
+#pragma once
+#include "Trigger.h"
+#include "Vector2f.h"
+#include "Tween.h"
+
+class Player;
+
+class MoveObjectTrigger : public Trigger
+{
+public:
+	explicit MoveObjectTrigger(float xPos, Player* pPlayer, Vector2f* positionRef, const Vector2f& targetPosition, float duration);
+	~MoveObjectTrigger();
+	
+	void Update(float deltaTime) override;
+	
+private:
+	Vector2f* m_pPosition;
+	Vector2f m_TargetPosition{};
+
+	Tween m_RefToTargetTweenX{};
+	Tween m_RefToTargetTweenY{};
+
+	float m_Duration{};
+
+	void ExecuteEffect() override;
+};

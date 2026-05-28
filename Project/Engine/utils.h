@@ -84,7 +84,6 @@ namespace utils
 #pragma endregion CollisionFunctionality
 
 #pragma region Tweeking
-
 	float EaseInSine(float x);
 
 	float EaseOutSine(float x);

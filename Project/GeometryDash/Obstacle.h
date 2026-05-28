@@ -9,27 +9,33 @@ class Texture;
 class Obstacle
 {
 public:
-	Obstacle(const Vector2f& position, const std::string& path);
-	Obstacle(float x, float y, const std::string& path);
-	~Obstacle();
+	Obstacle(const Vector2f& position, const std::string& path, int id = 0);
+	Obstacle(float x, float y, const std::string& path, int id = 0);
+	virtual ~Obstacle();
 
 	void SetVertices(std::vector<Vector2f>& vertices);
 	void SetTexture(Texture* texture);
 	void SetPosition(const Vector2f& position);
 
-	bool IsColliding(Player* player) const;
-	Vector2f GetPosition() const;
+	virtual bool IsColliding(Player* player) const;
+	Vector2f* GetPosition() const;
+	Texture* GetTexture() const;
+	std::vector<Vector2f> GetVertices() const;
+
+	virtual Rectf GetRect() const;
+	int GetID() const;
+
+	virtual void Reset();
 	
-	void Draw() const;
+	virtual void Draw() const;
 	virtual void Update(float deltaTime);
 
 private:
-	Vector2f m_Position{};
+	int m_Id{};
+
+	Vector2f* m_Position{};
 	std::vector<Vector2f> m_Vertices{};
 	utils::HitInfo m_HitInfo{};
-
-	float m_OffsetToCamX{};
-	float m_OffsetToCamY{};
 
 	Texture* m_pTexture{};
 };

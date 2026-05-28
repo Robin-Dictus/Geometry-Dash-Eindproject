@@ -4,47 +4,120 @@
 #include "Camera.h"
 #include "Input.h"
 #include "Texture.h"
+#include <iostream>
 
+float GameMode::m_GRAVITYSTRENGTH{ 3888.f };
 const SDL_Scancode GameMode::m_JumpKey{ SDL_SCANCODE_SPACE };
 
 GameMode::GameMode()
 {
+	m_GravityStrength = m_GRAVITYSTRENGTH;
+
+	m_DefaultRadius = m_Radius;
+	m_MiniRadius = m_Radius * 0.66f;
 }
 
 GameMode::~GameMode()
 {
 }
 
+GameMode& GameMode::operator=(GameMode& other)
+{
+	return other;
+}
+
 void GameMode::Update(float deltaTime, Input* pInput)
 {
-	HandleInput(pInput, deltaTime);
+	m_pInput = pInput;
 
-	m_IsOnGround = IsOnGround();
+	if (m_IsMini)
+	{
+		m_Radius = m_MiniRadius;
+	}
+
+	else
+	{
+		m_Radius = m_DefaultRadius;
+	}
+
+	m_Position.x += GetVelocity().x * deltaTime;
 	
+	if (IsOnGround())
+	{
+		m_Position.y = m_CollisionYPosition + (m_Radius * GetGravityScale());
+
+		m_IsHavingEffect = false;
+	}
+
+	if (IsHavingEffect())
+	{
+		m_EffectTrail.StartNewSegment(GetPosition());
+		m_EffectTrail.Update(m_Velocity.x * deltaTime);
+	}
+
+	else
+	{
+		m_EffectTrail.Reset(GetPosition());
+	}
+
+	HandleInput(pInput, deltaTime);
 	HandleGravity(deltaTime);
 
-	HandleCameraMovement(deltaTime);
 	HandleRotation(deltaTime);
+
 }
 
 void GameMode::HandleInput(Input* pInput, float deltaTime)
 {
-	if (pInput->GetKey(m_JumpKey) || pInput->GetMouseButton(SDL_BUTTON_LEFT))
+	if (IsHoldingJumpKey() && m_CanJumpOnHold)
 	{
 		ExecuteBehaviour(deltaTime);
 	}
+
+	if (ReleasedJumpKey() && !m_CanJumpOnHold)
+	{
+		m_CanJumpOnHold = true;
+	}
+}
+
+void GameMode::BlockJumpOnHold()
+{
+	m_CanJumpOnHold = false;
+}
+
+void GameMode::Reset()
+{
+	m_IsHavingEffect = false;
+	m_EffectTrail.Clear();
+}
+
+Trail& GameMode::GetTrail()
+{
+	return m_EffectTrail;
+}
+
+void GameMode::ClearTrail()
+{
+	m_EffectTrail.Clear();
+}
+
+void GameMode::ResetTrail()
+{
+	m_EffectTrail.Reset(GetPosition());
 }
 
 void GameMode::Draw() const
 {
 	if (m_pTexture)
 	{
+		DrawTrail();
+
 		glPushMatrix();
 		{
 			glTranslatef(GetPosition().x, GetPosition().y, 0.f);
 			glRotatef(GetAngle(), 0.f, 0.f, 1.f);
 
-			const float targetHeight{ GetRadius() * 2.f };
+			const float targetHeight{ m_Radius * 2.f };
 			const float scale{ targetHeight / m_pTexture->GetHeight() };
 
 			const float drawWidth{ m_pTexture->GetWidth() * scale };
@@ -66,9 +139,16 @@ void GameMode::Draw() const
 	}
 }
 
+void GameMode::DrawTrail() const
+{
+	m_EffectTrail.Draw(GetPosition());
+}
+
 void GameMode::SetRadius(float radius)
 {
 	m_Radius = radius;
+	m_DefaultRadius = m_Radius;
+	m_MiniRadius = m_Radius * 0.66f;
 }
 
 void GameMode::SetPosition(const Vector2f& position)
@@ -76,58 +156,33 @@ void GameMode::SetPosition(const Vector2f& position)
 	m_Position = position;
 }
 
+float GameMode::GetGravityStrength()
+{
+	return m_GRAVITYSTRENGTH;
+}
+
 Vector2f GameMode::GetPosition() const
 {
 	return m_Position;
-}
-
-void GameMode::HandleCameraMovement(float deltaTime)
-{
-	const float playerY{ m_Position.y };
-
-	m_Position.y += m_Velocity.y * deltaTime;
-
-	const float deltaY{ m_Position.y - Camera::m_POSITION.y };
-	const float scrollThreshold{ 400.f };
-
-	Camera::Move(-m_Velocity.x * deltaTime, 0.f);
-
-	if (deltaY > scrollThreshold || deltaY < -scrollThreshold)
-	{
-		Camera::Move(0.f, -m_Velocity.y * deltaTime);
-
-		m_Position.y -= m_Velocity.y * deltaTime;
-	}
 }
 
 void GameMode::HandleGravity(float deltaTime)
 {
 	if (!m_IsOnGround)
 	{
-		if (m_GravityIsFlipped)
-		{
-			m_Velocity.y += m_GravityStrength * deltaTime;
-		}
-
-		else
-		{
-			m_Velocity.y -= m_GravityStrength * deltaTime;
-		}
+		m_Velocity.y -= m_GravityStrength * deltaTime * GetGravityScale();
 
 		m_Position.y += m_Velocity.y * deltaTime;
 	}
 
 	else
 	{
-
 		if (m_GravityIsFlipped)
 		{
 			if (m_Velocity.y > 0)
 			{
 				m_Velocity.y = 0.f;
 			}
-
-			m_Position.y = m_CollisionYPosition - m_Radius;
 		}
 
 		else
@@ -136,8 +191,6 @@ void GameMode::HandleGravity(float deltaTime)
 			{
 				m_Velocity.y = 0.f;
 			}
-
-			m_Position.y = m_CollisionYPosition + m_Radius;
 		}
 	}
 }
@@ -154,40 +207,19 @@ float GameMode::GetAngle() const
 	return m_CurrentAngle;
 }
 
-bool GameMode::IsOnGround()
+bool GameMode::IsOnGround() const
 {
-	if (!m_GravityIsFlipped && m_Velocity.y > 0.1f)
-	{
-		return false;
-	}
+	return m_IsOnGround;
+}
 
-	if (m_GravityIsFlipped && m_Velocity.y < -0.1f)
-	{
-		return false;
-	}
-
+int GameMode::GetGravityScale() const
+{
 	if (m_GravityIsFlipped)
 	{
-		if (m_Position.y + m_Radius >= m_CollisionYPosition)
-		{
-			return true;
-		}
-	}
-	else
-	{
-		if (m_Position.y - m_Radius <= m_FloorPosition)
-		{
-			m_CollisionYPosition = m_FloorPosition;
-			return true;
-		}
-
-		if (m_Position.y - m_Radius <= m_CollisionYPosition)
-		{
-			return true;
-		}
+		return -1;
 	}
 
-	return false;
+	return 1;
 }
 
 Vector2f GameMode::GetVelocity() const
@@ -213,6 +245,48 @@ float GameMode::GetTerminalVelocity() const
 SDL_Scancode GameMode::GetJumpKey() const
 {
 	return m_JumpKey;
+}
+
+float GameMode::GetFloorPosition() const
+{
+	return m_FloorPosition;
+}
+
+bool GameMode::IsHoldingJumpKey() const
+{
+	bool holdingSpace{ m_pInput->GetKey(SDL_SCANCODE_SPACE) };
+	bool holdingUp{ m_pInput->GetKey(SDL_SCANCODE_UP) };
+	bool holdingMousePrim{ m_pInput->GetMouseButton(SDL_BUTTON_LEFT) };
+
+	return holdingSpace || holdingUp || holdingMousePrim;
+}
+
+bool GameMode::PressedJumpKey() const
+{
+	bool pressedSpace{ m_pInput->GetKeyDown(SDL_SCANCODE_SPACE) };
+	bool pressedUp{ m_pInput->GetKeyDown(SDL_SCANCODE_UP) };
+	bool pressedMousePrim{ m_pInput->GetMouseButtonDown(SDL_BUTTON_LEFT) };
+
+	return pressedSpace || pressedUp || pressedMousePrim;
+}
+
+bool GameMode::ReleasedJumpKey() const
+{
+	bool releasedSpace{ m_pInput->GetKeyUp(SDL_SCANCODE_SPACE) };
+	bool releasedUp{ m_pInput->GetKeyUp(SDL_SCANCODE_UP) };
+	bool releasedMousePrim{ m_pInput->GetMouseButtonUp(SDL_BUTTON_LEFT) };
+
+	return releasedSpace || releasedUp || releasedMousePrim;
+}
+
+bool GameMode::IsMini() const
+{
+	return m_IsMini;
+}
+
+bool GameMode::IsHavingEffect() const
+{
+	return m_IsHavingEffect;
 }
 
 #pragma endregion Getters
@@ -256,7 +330,22 @@ void GameMode::SetCollisionPosition(float collisionPosition)
 
 void GameMode::SetGravityFlipped(bool flipped)
 {
+	if (m_GravityIsFlipped != flipped)
+	{
+		m_Velocity.y *= 0.1f;
+	}
+
 	m_GravityIsFlipped = flipped;
+}
+
+void GameMode::SetMini(bool mini)
+{
+	m_IsMini = mini;
+}
+
+void GameMode::SetHavingEffect(bool experiencingEffect)
+{
+	m_IsHavingEffect = experiencingEffect;
 }
 
 #pragma endregion Setters

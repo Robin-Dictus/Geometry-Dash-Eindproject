@@ -7,23 +7,21 @@
 
 #pragma region Init + end
 
-Obstacle::Obstacle(const Vector2f& position, const std::string& path)
-	:
-	m_Position{ position }
+Obstacle::Obstacle(const Vector2f& position, const std::string& path, int id)
+	: m_Position{ new Vector2f{ position.x, position.y } }
+	, m_Id{ id }
 {
-	m_OffsetToCamX = m_Position.x - Camera::m_POSITION.x;
-	m_OffsetToCamY = m_Position.y - Camera::m_POSITION.y;
 }
 
-Obstacle::Obstacle(float x, float y, const std::string& path)
-	:
-	Obstacle(Vector2f{ x, y }, path)
+Obstacle::Obstacle(float x, float y, const std::string& path, int id)
+	: Obstacle(Vector2f{ x, y }, path, id)
 {
 
 }
 
 Obstacle::~Obstacle()
 {
+	delete m_Position;
 }
 
 #pragma endregion Init + end
@@ -35,9 +33,37 @@ bool Obstacle::IsColliding(Player* player) const
 	return utils::IsOverlapping(m_Vertices, player->GetShape());
 }
 
-Vector2f Obstacle::GetPosition() const
+Rectf Obstacle::GetRect() const
+{
+	const Rectf bounds
+	{
+		m_Position->x,
+		m_Position->y,
+		m_pTexture->GetWidth(),
+		m_pTexture->GetHeight()
+	};
+
+	return bounds;
+}
+
+Vector2f* Obstacle::GetPosition() const
 {
 	return m_Position;
+}
+
+Texture* Obstacle::GetTexture() const
+{
+	return m_pTexture;
+}
+
+std::vector<Vector2f> Obstacle::GetVertices() const
+{
+	return m_Vertices;
+}
+
+int Obstacle::GetID() const
+{
+	return m_Id;
 }
 
 #pragma endregion Getters
@@ -48,8 +74,8 @@ void Obstacle::SetVertices(std::vector<Vector2f>& vertices)
 {
 	for (Vector2f& vertex : vertices)
 	{
-		vertex.x += m_Position.x;
-		vertex.y += m_Position.y;
+		vertex.x += m_Position->x;
+		vertex.y += m_Position->y;
 	}
 
 	m_Vertices = vertices;
@@ -62,7 +88,8 @@ void Obstacle::SetTexture(Texture* texture)
 
 void Obstacle::SetPosition(const Vector2f& position)
 {
-	m_Position = position;
+	m_Position->x = position.x;
+	m_Position->y = position.y;
 }
 
 #pragma endregion Setters
@@ -71,19 +98,19 @@ void Obstacle::Draw() const
 {
 	const Rectf drawRect
 	{
-		m_Position.x,
-		m_Position.y,
+		m_Position->x,
+		m_Position->y,
 		Level::GetCellSize(),
 		Level::GetCellSize()
 	};
 
-	utils::DrawPolygon(m_Vertices);
-
-	m_pTexture->Draw(drawRect, {}, Level::GetColor());
+	m_pTexture->Draw(drawRect);
 }
 
 void Obstacle::Update(float deltaTime)
 {
-	m_Position.x = Camera::m_POSITION.x + m_OffsetToCamX;
-	m_Position.y = Camera::m_POSITION.y + m_OffsetToCamY;
+}
+
+void Obstacle::Reset()
+{
 }

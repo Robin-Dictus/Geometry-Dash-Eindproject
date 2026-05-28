@@ -3,25 +3,31 @@
 #include "Level.h"
 #include "Player.h"
 #include "Camera.h"
+#include "GameMode.h"
+#include "ForegroundColor.h"
 #include <iostream>
 
-Platform::Platform(int columns, int rows, const Vector2f& position = {})
+Platform::Platform(int columns, int rows, const Vector2f& position)
     : Platform(new Grid{ columns, rows }, position)
 {
 }
 
-Platform::Platform(int columns, int rows, const Vector2f& position, Texture* tiles)
+Platform::Platform(int columns, int rows, const Vector2f& position, Texture* tiles, bool isObstacle, ForegroundColor* fgColor, int id)
     : Platform(new Grid{ columns, rows, tiles }, position)
 {
+    m_Id = id;
+    m_IsObstacle = isObstacle;
+    m_FgColor = fgColor;
 }
 
 Platform::Platform(Grid* grid, const Vector2f& position)
     : Platform(grid)
 {
-    m_Position = position;
-
-    m_OffsetToCamX = m_Position.x - Camera::m_POSITION.x;
-    m_OffsetToCamY = m_Position.y - Camera::m_POSITION.y;
+    m_Position = new Vector2f{ position.x, position.y };
+    m_StartPosition = *m_Position;
+    
+    m_OffsetToCamX = m_Position->x - Camera::m_POSITION.x;
+    m_OffsetToCamY = m_Position->y - Camera::m_POSITION.y;
 
     CreateRect();
 }
@@ -33,6 +39,7 @@ Platform::Platform(Grid* grid)
 
 Platform::~Platform()
 {
+    delete m_Position;
     delete m_pGrid;
 }
 
@@ -45,31 +52,52 @@ Grid* Platform::GetGrid() const
 
 Vector2f Platform::GetPosition() const
 {
+    return *m_Position;
+}
+
+Vector2f* Platform::GetPositionPtr()
+{
     return m_Position;
+}
+
+Rectf Platform::GetRect() const
+{
+    return m_Rect;
+}
+
+bool Platform::IsObstacle() const
+{
+    return m_IsObstacle;
+}
+
+int Platform::GetID() const
+{
+    return m_Id;
 }
 
 #pragma endregion Getters
 
 #pragma region Setters
 
-void Platform::SetPosition(const Vector2f& position)
+void Platform::SetPosition(Vector2f& position)
 {
-    m_Position = position;
-    m_OffsetToCamX = m_Position.x - Camera::m_POSITION.x;
+    m_Position = &position;
+    m_OffsetToCamX = m_Position->x - Camera::m_POSITION.x;
 }
-
-#pragma endregion Setters
 
 void Platform::CreateRect()
 {
-    int rows{ m_pGrid->GetAmountRows() };
-    int cols{ m_pGrid->GetAmountColumns() };
+    float cellSize{ Level::GetCellSize() };
+    m_Rect.left = m_Position->x;
+    m_Rect.bottom = m_Position->y;
+    m_Rect.width = m_pGrid->GetAmountColumns() * cellSize;
+    m_Rect.height = m_pGrid->GetAmountRows() * cellSize;
 
-    m_Rect.left = m_Position.x;
-    m_Rect.bottom = m_Position.y;
-
-    m_Rect.width = cols * Level::GetCellSize();
-    m_Rect.height = rows * Level::GetCellSize();
+    m_Vertices.clear();
+    m_Vertices.push_back(Vector2f{ m_Rect.left, m_Rect.bottom });
+    m_Vertices.push_back(Vector2f{ m_Rect.left, m_Rect.bottom + m_Rect.height });
+    m_Vertices.push_back(Vector2f{ m_Rect.left + m_Rect.width, m_Rect.bottom + m_Rect.height });
+    m_Vertices.push_back(Vector2f{ m_Rect.left + m_Rect.width, m_Rect.bottom });
 }
 
 void Platform::SetActive(bool active)
@@ -77,39 +105,56 @@ void Platform::SetActive(bool active)
     m_IsActive = active;
 }
 
+#pragma endregion Setters
+
+#pragma region Collision Detection
+
 Vector2f Platform::DetectPlayerCollision(Level* level)
 {
-    Player* player{ level->GetPlayer() };
+    Player* pPlayer{ level->GetPlayer() };
     
-    if (DetectPlayerDownCollision(player))
-    {
-        if (player->IsGravityFlipped())
-        {
-            return Vector2f{ 0.f, 1.f };
-        }
+    float upCollisionY{};
+    float downCollisionY{};
 
-        return Vector2f{ 0.f, -1.f };
+    bool hitUp{ DetectPlayerUpCollision(pPlayer, upCollisionY) };
+    bool hitDown{ DetectPlayerDownCollision(pPlayer, downCollisionY) };
+
+    if (utils::IsOverlapping(m_Vertices, pPlayer->GetShape()) && m_IsObstacle)
+    {
+        level->KillPlayer();
+        return Vector2f{ 0.f, 0.f };
     }
 
-    if (DetectPlayerUpCollision(player))
+    if (DetectPlayerSideCollision(level, pPlayer))
     {
-        if (player->IsGravityFlipped())
+        return Vector2f{ 1.f, 0.f };
+    }
+
+    if (hitUp)
+    {
+        if (pPlayer->IsGravityFlipped())
         {
+            pPlayer->SetCollisionPosition(upCollisionY);
             return Vector2f{ 0.f, -1.f };
         }
 
         return Vector2f{ 0.f, 1.f };
     }
-    
-    if (DetectPlayerSideCollision(level, player))
+
+    if (hitDown)
     {
-        return Vector2f{ 1.f, 0.f };
+        if (!pPlayer->IsGravityFlipped())
+        {
+            pPlayer->SetCollisionPosition(downCollisionY);
+            return Vector2f{ 0.f, -1.f };
+        }
+        return Vector2f{ 0.f, 1.f };
     }
 
     return Vector2f{ 0.f, 0.f };
 }
 
-bool Platform::DetectPlayerVerticalCollision(Player* player, int direction)
+bool Platform::DetectPlayerVerticalCollision(Player* player, int direction, float& outCollisionY)
 {
     if (!m_IsActive)
     {
@@ -117,125 +162,96 @@ bool Platform::DetectPlayerVerticalCollision(Player* player, int direction)
     }
 
     utils::HitInfo hit{};
-
     const Vector2f startPos{ player->GetShape().center };
-    Vector2f endPos{ startPos + Vector2f{ 0.f, (player->GetShape().radius + 2.f) * direction } };
 
-    std::vector<Vector2f> vertices
+    Rectf rect
     {
-        Vector2f{ m_Rect.left, m_Rect.bottom },
-        Vector2f{ m_Rect.left, m_Rect.bottom + m_Rect.height },
-        Vector2f{ m_Rect.left + m_Rect.width, m_Rect.bottom + m_Rect.height },
-        Vector2f{ m_Rect.left + m_Rect.width, m_Rect.bottom },
+        startPos.x - player->GetShape().radius,
+        startPos.y + player->GetShape().radius * direction,
+        player->GetShape().radius * 2,
+        2.f
     };
 
-    if (utils::Raycast(vertices, startPos, endPos, hit))
+    if (direction > 0)
     {
-        std::cout << hit.normal.y << "\n";
-
-        if (std::abs(hit.normal.y) > 0.5f)
-        {
-            const float posX{ m_Position.x };
-            const Vector2f posNormal{ m_Position.Normalized() };
-
-            player->SetCollisionPosition(hit.intersectPoint.y);
-
-            return true;
-        }
+        rect.bottom += 2;
     }
 
-    else
+    if (utils::IsOverlapping(GetRect(), rect))
     {
-        player->SetCollisionPosition(0.f);
+        const float differenceY{ GetRect().bottom - rect.bottom };
+
+        if (direction < 0)
+        {
+            outCollisionY = GetRect().bottom + GetRect().height;
+        }
+
+        else
+        {
+            outCollisionY = GetRect().bottom;
+        }
+
+        return differenceY < 0.f;
     }
 
     return false;
 }
 
-bool Platform::DetectPlayerDownCollision(Player* player)
+bool Platform::DetectPlayerDownCollision(Player* player, float& collision)
 {
-
-    return DetectPlayerVerticalCollision(player, -1);
+    return DetectPlayerVerticalCollision(player, -1, collision);
 }
 
-bool Platform::DetectPlayerUpCollision(Player* player)
+bool Platform::DetectPlayerUpCollision(Player* player, float& collision)
 {
-    return DetectPlayerVerticalCollision(player, 1);
+    return DetectPlayerVerticalCollision(player, 1, collision);
 }
 
-bool Platform::DetectPlayerSideCollision(Level* level, Player* player)
+bool Platform::DetectPlayerSideCollision(Level* pLevel, Player* pPlayer)
 {
     utils::HitInfo hit{};
+    const float radius{ pPlayer->GetShape().radius };
+    const Vector2f startPos{ pPlayer->GetShape().center };
 
-    const Vector2f startPos{ player->GetShape().center };
-    Vector2f endPos{ startPos + Vector2f{ player->GetShape().radius + 2.f, 0.f } };
-    
-    std::vector<Vector2f> vertices
-    {
-        Vector2f{ m_Rect.left, m_Rect.bottom },
-        Vector2f{ m_Rect.left, m_Rect.bottom + m_Rect.height },
-        Vector2f{ m_Rect.left + m_Rect.width, m_Rect.bottom + m_Rect.height },
-        Vector2f{ m_Rect.left + m_Rect.width, m_Rect.bottom },
-    };
+    const float sideCheckOffset{ 2.f };
+    Vector2f endPos{ startPos + Vector2f{ radius + 1.f, 0.f } };
 
-    if (utils::Raycast(vertices, startPos, endPos, hit))
+    Vector2f rayStart{ startPos.x, startPos.y + sideCheckOffset };
+
+    if (utils::Raycast(m_Vertices, rayStart, endPos, hit))
     {
-        if (hit.normal.x < -0.5f)
+        if (std::abs(hit.normal.x) > 0.5f)
         {
-            level->Reset();
-
+            pLevel->KillPlayer();
             return true;
         }
     }
 
     return false;
 }
+
+#pragma endregion Collision Detection
+
+#pragma region Running logic
 
 void Platform::Draw() const
 {
-    utils::SetColor(Color4f{ 0.f, 1.f, 0.f, 1.f });
-
-    std::vector<Vector2f> vertices
-    {
-        Vector2f{ m_Rect.left, m_Rect.bottom },
-        Vector2f{ m_Rect.left, m_Rect.bottom + m_Rect.height },
-        Vector2f{ m_Rect.left + m_Rect.width, m_Rect.bottom + m_Rect.height },
-        Vector2f{ m_Rect.left + m_Rect.width, m_Rect.bottom },
-    };
-
-    utils::DrawPolygon(vertices);
-
-    m_pGrid->Draw(m_Position);
-
-    //utils::DrawRect(m_Rect);
+    m_pGrid->Draw(*m_Position, m_FgColor->GetDrawColor());
 }
 
-void Platform::Update(Level* level)
+void Platform::Update()
 {
-    m_Position.x = Camera::m_POSITION.x + m_OffsetToCamX;
-    m_Position.y = Camera::m_POSITION.y + m_OffsetToCamY;
-
-    m_Rect.left = m_Position.x;
-    m_Rect.bottom = m_Position.y;
-}
-
-#pragma region Selection sort
-
-int Platform::FindSmallestIndex(const std::vector<int>& array)
-{
-    int smallestIndex{ 0 };
-    int smallest{ 999 };
-
-    for (int index{ 0 }; index < array.size(); ++index)
+    if (std::abs(m_Rect.left - m_Position->x) > 0.1f
+        || std::abs(m_Rect.bottom - m_Position->y) > 0.1f)
     {
-        if (array[index] < smallest)
-        {
-            smallestIndex = index;
-            smallest = array[index];
-        }
+        CreateRect();
     }
-
-    return smallestIndex;
 }
 
-#pragma endregion Selection sort
+void Platform::Reset()
+{
+    m_Position->x = m_StartPosition.x;
+    m_Position->y = m_StartPosition.y;
+}
+
+#pragma endregion Running logic

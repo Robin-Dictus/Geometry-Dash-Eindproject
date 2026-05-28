@@ -14,28 +14,36 @@ void Wave::Update(float deltaTime, Input* pInput)
 {
 	GameMode::Update(deltaTime, pInput);
 
-    if (pInput->GetKeyDown(SDL_SCANCODE_SPACE) || pInput->GetKeyUp(SDL_SCANCODE_SPACE))
+    if (PressedJumpKey() || ReleasedJumpKey())
     {
         m_Trail.StartNewSegment(GetPosition());
     }
 
-    if (pInput->GetKeyUp(GetJumpKey()))
+    m_VerticalMultiplier = IsMini() ? 2 : 1;
+
+    if (!IsHoldingJumpKey())
     {
-        m_VerticalDirection = -1;
+        m_Direction = -1;
     }
 
     m_Trail.Update(GetVelocity().x * deltaTime);
 }
 
+void Wave::SetMini(bool mini)
+{
+    GameMode::SetMini(mini);
+    m_Trail.StartNewSegment(GetPosition());
+}
+
 void Wave::Draw() const
 {
-    m_Trail.Draw(GetPosition());
+    m_Trail.Draw(GetPosition(), false);
 	GameMode::Draw();
 }
 
 void Wave::ExecuteBehaviour(float deltaTime)
 {
-	m_VerticalDirection = 1;
+    m_Direction = 1;
 }
 
 void Wave::HandleRotation(float deltaTime)
@@ -47,5 +55,24 @@ void Wave::HandleRotation(float deltaTime)
 
 void Wave::HandleGravity(float deltaTime)
 {
-	SetVelocity(GetVelocity().x, GetVelocity().x * m_VerticalDirection);
+ 	SetVelocity(GetVelocity().x, GetVelocity().x * m_VerticalMultiplier * m_Direction);
+
+    SetPosition(Vector2f{ GetPosition().x, GetPosition().y + GetVelocity().y * deltaTime });
+}
+
+void Wave::Reset()
+{
+    ClearTrail();
+}
+
+void Wave::ClearTrail()
+{
+    GetTrail().Clear();
+    m_Trail.Clear();
+}
+
+void Wave::ResetTrail()
+{
+    GetTrail().Reset(GetPosition());
+    m_Trail.Reset(GetPosition());
 }

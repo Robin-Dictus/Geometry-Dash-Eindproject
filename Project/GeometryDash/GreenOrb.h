@@ -17,5 +17,6 @@ public:
 
 private:
 	Texture* m_pTexture;
+	const float m_TargetHeight{ 2.1f };
 	static int m_NumInstances;
 };

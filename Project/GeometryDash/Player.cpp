@@ -4,17 +4,21 @@
 #include "Texture.h"
 #include "Camera.h"
 #include "Level.h"
+#include "Spider.h"
+#include "Sprite.h"
 #include <iostream>
 
 #pragma region Init + end
 
 Player::Player(const Vector2f& position)
-	:
-	m_Position{ position }
+	: m_Position{ position }
 {
 	m_pCubeTexture = new Texture{ "Player.png" };
 	m_pShipTexture = new Texture{ "ship.png" };
 	m_pWaveTexture = new Texture{ "wave.png" };
+	m_pUfoTexture = new Texture{ "ufo.png" };
+
+	m_DeathAnimation = new Sprite{ "death animation.png", 4, 10, 1 / 24.f, false };
 
 	m_pInput = new Input{};
 
@@ -33,45 +37,43 @@ Player::Player(const Vector2f& position)
 	m_pWaveMode = new Wave{};
 	m_pWaveMode->SetTexture(m_pWaveTexture);
 	m_pWaveMode->SetPosition(position);
+	
+	m_pUfoMode = new Ufo{};
+	m_pUfoMode->SetTexture(m_pUfoTexture);
+	m_pUfoMode->SetPosition(position);
 
 	m_Modes.push_back(m_pCubeMode);
 	m_Modes.push_back(m_pShipMode);
 	m_Modes.push_back(m_pRobotMode);
 	m_Modes.push_back(m_pWaveMode);
+	m_Modes.push_back(m_pUfoMode);
 }
 
 Player::Player(float x, float y)
-	:
-	Player(Vector2f{ x, y })
+	: Player(Vector2f{ x, y })
 {
 
 }
 
 Player::~Player()
 {
-	for (GameMode* pMode : m_Modes)
-	{
-		delete pMode;
-	}
-
+	CleanUpGamemodes();
 	m_Modes.clear();
 
 	delete m_pInput;
 	m_pInput = nullptr;
 
-	delete m_pCubeTexture;
-	m_pCubeTexture = nullptr;
+	delete m_DeathAnimation;
+	
+	CleanUpTextures();
+}
 
-	delete m_pShipTexture;
-	m_pShipTexture = nullptr;
-
-	delete m_pWaveTexture;
-	m_pWaveTexture = nullptr;
-
-	m_pCubeMode = nullptr;
-	m_pShipMode = nullptr;
-	m_pRobotMode = nullptr;
-	m_pWaveMode = nullptr;
+void Player::InitSpider()
+{
+	m_pSpiderTexture = new Texture{ "spider.png" };
+	m_pSpiderMode = new Spider{ m_pLevel };
+	m_pSpiderMode->SetTexture(m_pSpiderTexture);
+	m_Modes.push_back(m_pSpiderMode);
 }
 
 #pragma endregion Init + end
@@ -85,12 +87,17 @@ bool Player::IsColliding(Rectf* rect) const
 
 bool Player::PressedJumpKey() const
 {
-	return m_pInput->GetKeyDown(m_JumpKey) || m_pInput->GetMouseButtonDown(SDL_BUTTON_LEFT);
+	return m_pInput->GetKeyDown(m_JumpKey) || m_pInput->GetMouseButtonDown(SDL_BUTTON_LEFT) || m_pInput->GetKeyDown(SDL_SCANCODE_UP);
 }
 
 bool Player::IsHoldingJumpKey() const
 {
-	return m_pInput->GetKey(m_JumpKey) || m_pInput->GetMouseButton(SDL_BUTTON_LEFT);
+	return m_pInput->GetKey(m_JumpKey) || m_pInput->GetMouseButton(SDL_BUTTON_LEFT) || m_pInput->GetKey(SDL_SCANCODE_UP);
+}
+
+bool Player::ReleasedJumpKey() const
+{
+	return m_pInput->GetKeyUp(m_JumpKey) || m_pInput->GetMouseButtonUp(SDL_BUTTON_LEFT) || m_pInput->GetKeyUp(SDL_SCANCODE_UP);
 }
 
 Circlef Player::GetShape() const
@@ -140,6 +147,26 @@ GameMode* Player::GetCurrentGameMode() const
 	return m_Modes[GetIndexFrom(m_Mode)];
 }
 
+float Player::GetFloorPosition() const
+{
+	return GetCurrentGameMode()->GetFloorPosition();
+}
+
+bool Player::IsHavingOrbEffect()
+{
+	return m_IsHavingOrbEffect;
+}
+
+bool Player::IsAlive() const
+{
+	return m_IsAlive;
+}
+
+bool Player::HasWon() const
+{
+	return m_HasWon;
+}
+
 #pragma endregion Getters
 
 #pragma region Setters
@@ -186,29 +213,85 @@ void Player::SetGrounded(bool grounded)
 	}
 }
 
+void Player::SetHavingOrbEffect(bool isit)
+{
+	m_IsHavingOrbEffect = isit;
+}
+
+void Player::SetLevel(Level* pLevel)
+{
+	m_pLevel = pLevel;
+}
+
+void Player::SetMini(bool mini)
+{
+	for (GameMode* mode : m_Modes)
+	{
+		mode->SetMini(mini);
+	}
+}
+
+void Player::ChangeSpeed(SpeedState speed)
+{
+	m_SpeedState = speed;
+	HandleMovementState();
+}
+
 #pragma endregion Setters
 
 void Player::Draw() const
 {
-	DrawGameMode();
+	if (m_IsAlive)
+	{
+		DrawGameMode();
+	}
+
+	else
+	{
+		DrawDeathAnimation();
+	}
 }
 
 void Player::Update(float deltaTime)
 {
-	HandleGameModeState(deltaTime);
-
-	if (!m_pInput->GetKey(m_JumpKey) && !m_pInput->GetMouseButton(SDL_BUTTON_LEFT))
+	if (m_IsAlive)
 	{
-		m_ReleasedJumpMidAir = true;
+		if (!m_HasWon)
+		{
+			HandleGameModeState(deltaTime);
+
+			bool onGround{ GetCurrentGameMode()->IsOnGround() };
+
+			if (onGround)
+			{
+				m_IsHavingOrbEffect = false;
+				m_ReleasedJumpMidAir = false;
+			}
+
+			if (!IsHoldingJumpKey() && !onGround)
+			{
+				m_ReleasedJumpMidAir = true;
+			}
+		}
 	}
 
-	m_pInput->Update();
-
+	else
+	{
+		HandleDeathState(deltaTime);
+	}
 }
 
 void Player::Jump(float jumpPower)
 {
-	GetCurrentGameMode()->SetVelocity(GetSpeed(), -jumpPower);
+	if (IsGravityFlipped())
+	{
+		GetCurrentGameMode()->SetVelocity(GetSpeed(), -jumpPower);
+	}
+
+	else
+	{
+		GetCurrentGameMode()->SetVelocity(GetSpeed(), jumpPower);
+	}
 }
 
 void Player::ResetJumpKeyPressed()
@@ -221,7 +304,6 @@ void Player::ResetJumpKeyPressed()
 void Player::SetVelocity(const Vector2f& velocity)
 {
 	GetCurrentGameMode()->SetVelocity(velocity);
-	m_Velocity = velocity;
 }
 
 void Player::SetVelocity(float x, float y)
@@ -232,26 +314,6 @@ void Player::SetVelocity(float x, float y)
 }
 
 #pragma region Force physics
-
-void Player::AddForce(const Vector2f& dir, float deltaTime)
-{
-	m_Velocity += dir * deltaTime;
-}
-
-void Player::AddForce(float x, float y, float deltaTime)
-{
-	AddForce(Vector2f{ x, y }, deltaTime);
-}
-
-void Player::AddForceImpulse(const Vector2f& dir)
-{
-	m_Velocity += dir;
-}
-
-void Player::AddForceImpulse(float x, float y)
-{
-	AddForceImpulse(Vector2f{ x, y });
-}
 
 float Player::GetTerminalVelocity() const
 {
@@ -266,37 +328,42 @@ float Player::GetTerminalVelocity() const
 
 void Player::ChangeMode(Mode mode)
 {
-	GameMode* currentGamemode{ GetCurrentGameMode() };
+	if (mode != m_Mode)
+	{
+		GameMode* currentGamemode{ GetCurrentGameMode() };
 
-	m_LastModePosition = currentGamemode->GetPosition();
-	m_LastModeVelocity = currentGamemode->GetVelocity();
+		currentGamemode->ClearTrail();
 
-	m_Mode = mode;
+		m_LastModePosition = currentGamemode->GetPosition();
+		m_LastModeVelocity = currentGamemode->GetVelocity();
 
-	currentGamemode = GetCurrentGameMode();
+		Mode lastMode{ m_Mode };
+		m_Mode = mode;
 
-	currentGamemode->SetPosition(m_LastModePosition);
-	currentGamemode->SetVelocity(m_LastModeVelocity);
+		currentGamemode = GetCurrentGameMode();
 
-	m_pRobotMode->ResetJump();
+		currentGamemode->ClearTrail();
+		
+		currentGamemode->SetPosition(m_LastModePosition);
+		currentGamemode->ResetTrail();
+
+		currentGamemode->SetVelocity(m_LastModeVelocity);
+
+		if (lastMode == Mode::Wave)
+		{
+			currentGamemode->SetVelocity(0.f, 0.f);
+		}
+		
+		m_pRobotMode->ResetJump();
+
+		Camera::SetFollowY(mode == Mode::Cube || mode == Mode::Robot);
+	}
 }
 
 void Player::HandleMovementState()
 {
-	switch (m_SpeedState)
-	{
-	case SpeedState::Half:
-		m_Speed = m_SpeedValues[0];
-		break;
-
-	case SpeedState::Normal:
-		m_Speed = m_SpeedValues[1];
-		break;
-
-	case SpeedState::Double:
-		m_Speed = m_SpeedValues[2];
-		break;
-	}
+	int index{ static_cast<int>(m_SpeedState) };
+	m_Speed = m_SpeedValues[index];
 
 	m_Speed *= m_Direction;
 }
@@ -309,9 +376,106 @@ void Player::HandleGameModeState(float deltaTime)
 	GetCurrentGameMode()->Update(deltaTime, m_pInput);
 }
 
+void Player::HandleDeathState(float deltaTime)
+{
+	m_DeathAnimation->Update(deltaTime);
+	m_DeathTimer += deltaTime;
+
+	if (m_DeathTimer >= m_DeathTimeDelay)
+	{
+		m_DeathTimer = 0.f;
+
+		m_pLevel->Reset();
+	}
+}
+
+void Player::DrawDeathAnimation() const
+{
+	if (!m_DeathAnimation->IsCompleted())
+	{
+		const float radius{ GetShape().radius * 4.f };
+
+		glPushMatrix();
+		{
+			glTranslatef(-radius, -radius, 0.f);
+			m_DeathAnimation->Draw(m_Position, radius * 2, radius * 2);
+		}
+
+		glPopMatrix();
+	}
+}
+
 void Player::DrawGameMode() const
 {
 	GetCurrentGameMode()->Draw();
 }
 
+void Player::Win()
+{
+	m_HasWon = true;
+	m_Speed = 0.f;
+}
+
 #pragma endregion State machine type shi
+
+void Player::Die()
+{
+	m_IsAlive = false;
+
+	for (GameMode* mode : m_Modes)
+	{
+		mode->Reset();
+	}
+
+	m_DeathAnimation->Reset();
+	m_DeathSound.Play(0);
+
+	m_Speed = 0.f;
+}
+
+void Player::Reset()
+{
+	m_IsAlive = true;
+
+	ChangeSpeed(SpeedState::Normal);
+
+	for (GameMode* mode : m_Modes)
+	{
+		mode->Reset();
+	}
+
+	SetMini(false);
+	m_HasWon = false;
+}
+
+#pragma region Cleanup
+
+void Player::CleanUpTextures()
+{
+	delete m_pCubeTexture;
+	m_pCubeTexture = nullptr;
+
+	delete m_pShipTexture;
+	m_pShipTexture = nullptr;
+
+	delete m_pWaveTexture;
+	m_pWaveTexture = nullptr;
+
+	delete m_pUfoTexture;
+	m_pUfoTexture = nullptr;
+
+	delete m_pSpiderTexture;
+	m_pSpiderTexture = nullptr;
+}
+
+void Player::CleanUpGamemodes()
+{
+	for (GameMode* pMode : m_Modes)
+	{
+		delete pMode;
+
+		pMode = nullptr;
+	}
+}
+
+#pragma endregion Cleanup

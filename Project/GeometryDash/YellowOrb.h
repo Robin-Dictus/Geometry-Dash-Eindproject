@@ -6,10 +6,9 @@ class Texture;
 class YellowOrb : public JumpOrb
 {
 public:
-	YellowOrb(const Vector2f& position, Texture* texture);
+	YellowOrb(const Vector2f& position, Texture* texture, Level* pLevel);
 	~YellowOrb();
 
 private:
-	static Texture* m_pTexture;
-	static int m_NumInstances;
+	const float m_TargetHeight{ 2.f };
 };

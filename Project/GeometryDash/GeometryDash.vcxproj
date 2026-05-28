@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -143,6 +143,7 @@ xcopy "$(ProjectDir)Resources\*.*" "$(TargetDir)" /y /d /s</Command>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>Create</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <DisableSpecificWarnings>4727</DisableSpecificWarnings>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -161,68 +162,166 @@ xcopy "$(ProjectDir)Resources\*.*" "$(TargetDir)" /y /d /s</Command>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Background.cpp" />
+    <ClCompile Include="BackgroundColorTrigger.cpp" />
     <ClCompile Include="BlackOrb.cpp" />
     <ClCompile Include="BlueOrb.cpp" />
+    <ClCompile Include="BluePad.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Cube.cpp" />
+    <ClCompile Include="CubePortal.cpp" />
+    <ClCompile Include="DashOrb.cpp" />
+    <ClCompile Include="DashOrbGrav.cpp" />
+    <ClCompile Include="ElectricLine.cpp" />
+    <ClCompile Include="FastSpeedModifier.cpp" />
+    <ClCompile Include="FgPulseColorTrigger.cpp" />
+    <ClCompile Include="FinishTrigger.cpp" />
+    <ClCompile Include="FireBall.cpp" />
+    <ClCompile Include="ForegroundColor.cpp" />
+    <ClCompile Include="ForegroundColorTrigger.cpp" />
+    <ClCompile Include="ForegroundManager.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameMode.cpp" />
+    <ClCompile Include="GamemodePortal.cpp" />
     <ClCompile Include="GreenOrb.cpp" />
     <ClCompile Include="Grid.cpp" />
+    <ClCompile Include="HSV4f.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="JumpOrb.cpp" />
     <ClCompile Include="Level.cpp" />
     <ClCompile Include="Line.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="Mouse.cpp" />
+    <ClCompile Include="MiniPortal.cpp" />
+    <ClCompile Include="MoveObjectTrigger.cpp" />
+    <ClCompile Include="NormalGravityPortal.cpp" />
+    <ClCompile Include="NormalSizePortal.cpp" />
+    <ClCompile Include="NormalSpeedModifier.cpp" />
     <ClCompile Include="Obstacle.cpp" />
+    <ClCompile Include="ObstacleManager.cpp" />
     <ClCompile Include="Orb.cpp" />
+    <ClCompile Include="OrbManager.cpp" />
     <ClCompile Include="Pad.cpp" />
+    <ClCompile Include="PadManager.cpp" />
+    <ClCompile Include="Particle.cpp" />
+    <ClCompile Include="ParticleSystem.cpp" />
     <ClCompile Include="pch.cpp" />
     <ClCompile Include="Platform.cpp" />
+    <ClCompile Include="PlatformManager.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PlayerSpeedModifier.cpp" />
+    <ClCompile Include="Portal.cpp" />
+    <ClCompile Include="PortalManager.cpp" />
+    <ClCompile Include="BgPulseColorTrigger.cpp" />
     <ClCompile Include="PurpleOrb.cpp" />
+    <ClCompile Include="PurplePad.cpp" />
     <ClCompile Include="RedOrb.cpp" />
+    <ClCompile Include="RedPad.cpp" />
     <ClCompile Include="Robot.cpp" />
+    <ClCompile Include="RobotPortal.cpp" />
+    <ClCompile Include="RoundParticleSystem.cpp" />
+    <ClCompile Include="ShakeCameraTrigger.cpp" />
     <ClCompile Include="Ship.cpp" />
+    <ClCompile Include="ShipPortal.cpp" />
+    <ClCompile Include="SlowSpeedModifier.cpp" />
+    <ClCompile Include="SpeedTriggerManager.cpp" />
+    <ClCompile Include="Spider.cpp" />
+    <ClCompile Include="SpiderPortal.cpp" />
     <ClCompile Include="Spike.cpp" />
+    <ClCompile Include="SpreadParticleSystem.cpp" />
     <ClCompile Include="Sprite.cpp" />
+    <ClCompile Include="StraightParticleSystem.cpp" />
+    <ClCompile Include="Teleportal.cpp" />
     <ClCompile Include="Trail.cpp" />
+    <ClCompile Include="Trigger.cpp" />
+    <ClCompile Include="TriggerManager.cpp" />
     <ClCompile Include="Tween.cpp" />
+    <ClCompile Include="Ufo.cpp" />
+    <ClCompile Include="UfoPortal.cpp" />
+    <ClCompile Include="UpsideDownPortal.cpp" />
     <ClCompile Include="Wave.cpp" />
+    <ClCompile Include="WavePlatform.cpp" />
+    <ClCompile Include="WavePortal.cpp" />
     <ClCompile Include="YellowOrb.cpp" />
     <ClCompile Include="YellowPad.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Background.h" />
+    <ClInclude Include="BackgroundColorTrigger.h" />
     <ClInclude Include="BlackOrb.h" />
     <ClInclude Include="BlueOrb.h" />
+    <ClInclude Include="BluePad.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Cube.h" />
+    <ClInclude Include="CubePortal.h" />
+    <ClInclude Include="DashOrb.h" />
+    <ClInclude Include="DashOrbGrav.h" />
+    <ClInclude Include="ElectricLine.h" />
+    <ClInclude Include="FastSpeedModifier.h" />
+    <ClInclude Include="FgPulseColorTrigger.h" />
+    <ClInclude Include="FinishTrigger.h" />
+    <ClInclude Include="FireBall.h" />
+    <ClInclude Include="ForegroundColor.h" />
+    <ClInclude Include="ForegroundColorTrigger.h" />
+    <ClInclude Include="ForegroundManager.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameMode.h" />
+    <ClInclude Include="GamemodePortal.h" />
     <ClInclude Include="GreenOrb.h" />
     <ClInclude Include="Grid.h" />
+    <ClInclude Include="HSV4f.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="JumpOrb.h" />
     <ClInclude Include="Level.h" />
     <ClInclude Include="Line.h" />
-    <ClInclude Include="Mouse.h" />
+    <ClInclude Include="MiniPortal.h" />
+    <ClInclude Include="MoveObjectTrigger.h" />
+    <ClInclude Include="NormalGravityPortal.h" />
+    <ClInclude Include="NormalSizePortal.h" />
+    <ClInclude Include="NormalSpeedModifier.h" />
     <ClInclude Include="Obstacle.h" />
+    <ClInclude Include="ObstacleManager.h" />
     <ClInclude Include="Orb.h" />
+    <ClInclude Include="OrbManager.h" />
     <ClInclude Include="Pad.h" />
+    <ClInclude Include="PadManager.h" />
+    <ClInclude Include="Particle.h" />
+    <ClInclude Include="ParticleSystem.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Platform.h" />
+    <ClInclude Include="PlatformManager.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayerSpeedModifier.h" />
+    <ClInclude Include="Portal.h" />
+    <ClInclude Include="PortalManager.h" />
+    <ClInclude Include="BgPulseColorTrigger.h" />
     <ClInclude Include="PurpleOrb.h" />
+    <ClInclude Include="PurplePad.h" />
     <ClInclude Include="RedOrb.h" />
+    <ClInclude Include="RedPad.h" />
     <ClInclude Include="Robot.h" />
+    <ClInclude Include="RobotPortal.h" />
+    <ClInclude Include="RoundParticleSystem.h" />
+    <ClInclude Include="ShakeCameraTrigger.h" />
     <ClInclude Include="Ship.h" />
+    <ClInclude Include="ShipPortal.h" />
+    <ClInclude Include="SlowSpeedModifier.h" />
+    <ClInclude Include="SpeedTriggerManager.h" />
+    <ClInclude Include="Spider.h" />
+    <ClInclude Include="SpiderPortal.h" />
     <ClInclude Include="Spike.h" />
+    <ClInclude Include="SpreadParticleSystem.h" />
     <ClInclude Include="Sprite.h" />
+    <ClInclude Include="StraightParticleSystem.h" />
+    <ClInclude Include="Teleportal.h" />
     <ClInclude Include="Trail.h" />
+    <ClInclude Include="Trigger.h" />
+    <ClInclude Include="TriggerManager.h" />
     <ClInclude Include="Tween.h" />
+    <ClInclude Include="Ufo.h" />
+    <ClInclude Include="UfoPortal.h" />
+    <ClInclude Include="UpsideDownPortal.h" />
     <ClInclude Include="Wave.h" />
+    <ClInclude Include="WavePlatform.h" />
+    <ClInclude Include="WavePortal.h" />
     <ClInclude Include="YellowOrb.h" />
     <ClInclude Include="YellowPad.h" />
   </ItemGroup>

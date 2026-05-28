@@ -1,10 +1,12 @@
 #pragma once
 #include "Vector2f.h"
-#include <utils.h>
+#include "utils.h"
 #include <cmath>
 
 enum class Ease
 {
+	Linear,
+
 	InSine,
 
 	OutSine,
@@ -50,6 +52,9 @@ enum class Ease
 
 struct Tween
 {
+	Color4f startColor{};
+	Color4f endColor{};
+
 	float startValue{};
 	float endValue{};
 
@@ -61,10 +66,14 @@ struct Tween
 	bool IsCompleted();
 
 	Vector2f Lerp(Vector2f& currentPosition, Vector2f& endPosition, float duration, Ease ease, float deltaTime);
-	float Lerp(float currentPosition, float endPosition, float duration, Ease ease, float deltaTime);
+	float Lerp(float& currentPosition, float endPosition, float duration, Ease ease, float deltaTime);
+	Color4f Lerp(Color4f& currentColor, Color4f& endColor, float duration, Ease ease, float deltaTime);
+	Vector2f LerpCubicBezier(const Vector2f& point1, const Vector2f& point2, const Vector2f& point3, Ease ease, float duration, float deltaTime);
 
 	void StartLerp(const Vector2f startPos, bool resetCompletedTween = false);
-	void StartLerp(float startFloat, float endFloat, bool resetCompletedTween = false );
+	void StartLerp(const Color4f& startColor, bool resetCompletedTween = false);
+	void StartLerp(const Color4f& startColor, const Color4f& endColor, bool resetCompletedTween = false);
+	void StartLerp(float startFloat, float endFloat, bool resetCompletedTween = false);
 
 	float EaseShake(float t)
 	{
@@ -74,6 +83,9 @@ struct Tween
 		return sinf(t * frequency) * amplitude;  // shaking curve
 	}
 
-	Vector2f Shake(Vector2f& original, float amplitude, float duration);
+	Vector2f Shake(Vector2f& original, float amplitude, float duration, float deltaTime);
 	float ShakeRotation(float original, float amplitude, float duration);
+
+private:
+	float GetXValue(Ease ease);
 };

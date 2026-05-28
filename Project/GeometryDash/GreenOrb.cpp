@@ -8,21 +8,20 @@
 int GreenOrb::m_NumInstances{};
 
 GreenOrb::GreenOrb(const Vector2f& position, Texture* texture, Level* level)
-	: GreenOrb::JumpOrb(position, 450.f)
+	: GreenOrb::JumpOrb(position, level, texture)
 {
-	SetLevel(level);
 	m_pTexture = texture;
+
+	SetTargetHeight(m_TargetHeight, 1.7f, 2.4f);
+	SetTexture(m_pTexture);
 	++m_NumInstances;
+
+	const Color4f green{ 0.f, 1.f, 0.f, 1.f };
+	GetParticleSystem().SetColor(green);
 }
 
 GreenOrb::~GreenOrb()
 {
-	--m_NumInstances;
-
-	if (m_NumInstances == 0)
-	{
-		delete m_pTexture;
-	}
 }
 
 void GreenOrb::ExecuteEffect()
@@ -30,12 +29,5 @@ void GreenOrb::ExecuteEffect()
 	Player* player{ GetLevel()->GetPlayer()};
 
 	player->SetGravityFlipped(!player->IsGravityFlipped());
-	int direction{ 1 };
-
-	if (player->IsGravityFlipped())
-	{
-		direction = -1;
-	}
-
-	player->Jump(GetJumpPower() * direction);
+	player->Jump(GetJumpPower());
 }

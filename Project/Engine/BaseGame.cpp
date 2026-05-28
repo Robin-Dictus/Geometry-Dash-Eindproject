@@ -10,7 +10,7 @@ BaseGame::BaseGame(const Window& window)
 	, m_pWindow{ nullptr }
 	, m_pContext{ nullptr }
 	, m_Initialized{ false }
-	, m_MaxElapsedSeconds{ 0.1f }
+	, m_MaxElapsedSeconds{ 1.f }
 {
 	InitializeGameEngine();
 }

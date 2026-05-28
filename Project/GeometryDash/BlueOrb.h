@@ -17,6 +17,7 @@ public:
 private:
 	Player* m_pPlayer{};
 	static Texture* m_pTexture;
+	const float m_TargetHeight{ 0.5f };
 
 	static int m_NumInstances;
 };

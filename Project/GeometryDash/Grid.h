@@ -9,16 +9,15 @@ class Grid final
 public:
 	Grid(int columns, int rows);
 	Grid(int columns, int rows, Texture* tiles);
+	Grid(int columns, int rows, Texture* tiles, Texture* sides);
 	
-	std::vector<std::vector<char>> GetGrid();
 	int GetAmountColumns() const;
 	int GetAmountRows() const;
-	char GetCell(int column, int row) const;
-
-	void SetGrid(const std::vector<std::vector<char>>& grid, Texture* tiles);
-	void SetCell(char character, int column, int row);
-
-	void Draw(const Vector2f& startPos) const;
+	
+	void SetTextureTiles(Texture* tiles);
+	void SetTextureSides(Texture* sides);
+	
+	void Draw(const Vector2f& startPos, const Color4f& color) const;
 
 private:
 	enum class Tiles
@@ -33,8 +32,12 @@ private:
 	int m_Columns{};
 	int m_Rows{};
 
+	Texture* m_pSideTexture{};
 	Texture* m_pTileTexture{};
 
-	std::vector<std::vector<char>> m_Grid{};
+	void DrawTiles(const Vector2f& startPos, const Color4f& color) const;
+	void DrawSides(const Vector2f& startPos, const Color4f& color) const;
+
+	bool IsOnScreen(const Rectf& sprite) const;
 };
 

@@ -12,16 +12,13 @@ BlackOrb::BlackOrb(const Vector2f& position, Texture* texture, Level* level)
 	SetTexture(texture);
 	SetLevel(level);
 	++m_NumInstances;
+
+	const Color4f white{ 1.f, 1.f, 1.f, 1.f };
+	GetParticleSystem().SetColor(white);
 }
 
 BlackOrb::~BlackOrb()
 {
-	--m_NumInstances;
-
-	if (m_NumInstances == 0)
-	{
-		DeleteTexture();
-	}
 }
 
 void BlackOrb::ExecuteEffect()

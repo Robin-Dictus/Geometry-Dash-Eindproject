@@ -16,6 +16,11 @@ public:
 	void ExecuteBehaviour(float deltaTime = 0.f) override;
 
 	void ResetJump();
+
+	void Reset() override;
+	void ClearTrail() override;
+	void ResetTrail() override;
+
 private:
 	enum class State
 	{
@@ -26,9 +31,9 @@ private:
 
 	State m_CurrentState{ State::Walking };
 
-	Trail m_Trail{ 7.5f, Color4f{ 1.f, 1.f, 0.f, 1.f} };
+	Trail m_Trail{ 50.f, Color4f{ 0.f, 1.f, 1.f, 1.f} };
 
-	const float m_JumpStrength{ 240.f };
+	float m_JumpStrength{ 0.24f };
 	const float m_MaxTimeHolding{ 0.288f };
 
 	float m_JumpTimer{};

@@ -2,12 +2,15 @@
 #include "Robot.h"
 #include "Input.h"
 #include "Sprite.h"
+#include "utils.h"
 #include "Texture.h"
+#include "Level.h"
 #include <iostream>
 
 Robot::Robot()
+	: GameMode()
 {
-	SetGravityStrength(1000.f);
+	m_JumpStrength = std::sqrt(2.f * GameMode::GetGravityStrength() * Level::GetCellSize() * 0.75f);
 
 	m_pWalkingSprite = new Sprite{ "robot sheets/walking.png", 4, 12, 1 / 30.f, true };
 	m_pJumpingSprite = new Sprite{ "robot sheets/jumping.png", 1, 3, 1 / 2.f, false };
@@ -30,7 +33,7 @@ void Robot::Draw() const
 {
 	const Vector2f drawPosition
 	{
-		GetPosition().x,
+		GetPosition().x - GetRadius(),
 		GetPosition().y - GetRadius()
 	};
 
@@ -39,15 +42,15 @@ void Robot::Draw() const
 	switch (m_CurrentState)
 	{
 	case State::Walking:
-		m_pWalkingSprite->Draw(drawPosition);
+		m_pWalkingSprite->Draw(drawPosition, 1.2f);
 		break;
 
 	case State::Jumping:
-		m_pJumpingSprite->Draw(drawPosition);
+		m_pJumpingSprite->Draw(drawPosition, 1.2f);
 		break;
 
 	case State::Falling:
-		m_pFallingSprite->Draw(drawPosition);
+		m_pFallingSprite->Draw(drawPosition, 1.2f);
 		break;
 	}
 }
@@ -56,9 +59,9 @@ void Robot::Update(float deltaTime, Input* pInput)
 {
 	GameMode::Update(deltaTime, pInput);
 
-	m_PositionReference = Vector2f{ GetPosition().x + 30.f, GetPosition().y };
+	m_PositionReference = Vector2f{ GetPosition().x + 10.f, GetPosition().y };
 
-	if (pInput->GetKeyUp(SDL_SCANCODE_SPACE) || m_JumpTimer >= m_MaxTimeHolding)
+	if (ReleasedJumpKey() || (m_JumpTimer >= m_MaxTimeHolding && m_IsJumping))
 	{
 		ResetJump();
 	}
@@ -70,7 +73,7 @@ void Robot::Update(float deltaTime, Input* pInput)
 
 	if (IsOnGround())
 	{
-		m_Trail.ClearTrail(m_PositionReference);
+		m_Trail.Reset(m_PositionReference);
 	}
 
 	m_Trail.Update(GetVelocity().x * deltaTime);
@@ -82,7 +85,6 @@ void Robot::ExecuteBehaviour(float deltaTime)
 {
 	if (IsOnGround())
 	{
-		std::cout << "balls";
 		m_IsJumping = true;
 		m_JumpTimer += deltaTime;
 		SetPosition(Vector2f{ GetPosition().x, GetPosition().y + 1 });
@@ -143,4 +145,21 @@ void Robot::ResetJump()
 {
 	m_JumpTimer = 0.f;
 	m_IsJumping = false;
+}
+
+void Robot::Reset()
+{
+	ClearTrail();
+}
+
+void Robot::ClearTrail()
+{
+	GetTrail().Clear();
+	m_Trail.Clear();
+}
+
+void Robot::ResetTrail()
+{
+	GetTrail().Reset(GetPosition());
+	m_Trail.Reset(GetPosition());
 }
