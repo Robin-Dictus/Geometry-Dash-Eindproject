@@ -2,13 +2,14 @@
 #include "Background.h"
 #include "Player.h"
 #include "Texture.h"
+#include "Camera.h"
 #include "utils.h"
 #include "Level.h"
 #include <iostream>
 
 Color4f Background::m_CurrentColor{ 1.f, 1.f, 1.f, 1.f };
 Color4f Background::m_BaseColor{ 1.f, 1.f, 1.f, 1.f };
-Vector2f Background::m_Position{ 0.f, 0.f };
+Vector2f Background::m_Position{ 0.f, -30.f };
 
 Tween Background::m_ColorTween{};
 
@@ -18,6 +19,8 @@ Background::Background(Player* pPlayer, Texture* pTexture)
 {
 	m_CurrentColor = Level::GetColor();
 	m_BaseColor = m_CurrentColor;
+
+	m_MaxPositionX = -Camera::GetScreenWidth();
 }
 
 Background::~Background()
@@ -31,15 +34,23 @@ void Background::Draw() const
 	{
 		glScalef(m_Scale, m_Scale, 1.f);
 
-		const Rectf drawRect
+		const Rectf srcRect
 		{
 			0.f,
 			0.f,
-			2000.f,
-			500.f
+			Camera::GetScreenWidth() * 2,
+			Camera::GetScreenHeight()
 		};
 
-		m_pTexture->Draw(m_Position, drawRect, Level::GetColor());
+		const Rectf drawRect
+		{
+			m_Position.x,
+			m_Position.y,
+			Camera::GetScreenWidth() * 2,
+			Camera::GetScreenHeight()
+		};
+
+		m_pTexture->Draw(drawRect, srcRect, Level::GetColor());
 	}
 	glPopMatrix();
 }

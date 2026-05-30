@@ -15,8 +15,6 @@ public:
 
 	bool IsColliding(Player* player) const override;
 
-	void Reset() override;
-
 	virtual Rectf GetRect() const override;
 
 private:
@@ -33,6 +31,4 @@ private:
 
 	static int m_NumInstances;
 	static Sprite* m_pSprite;
-
-	Vector2f m_StartPos{};
 };

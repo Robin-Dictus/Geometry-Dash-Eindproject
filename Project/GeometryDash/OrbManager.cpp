@@ -100,8 +100,8 @@ void OrbManager::AddOrbs()
 
 void OrbManager::AddOrb(float gridX, float gridY, OrbData::OrbType type)
 {
-	const float startX{ 200.f };
-	const float startY{ 100.f };
+	const float startX{ Level::GetStartPosition().x };
+	const float startY{ Level::GetStartPosition().y };
 
 	const float cellSize{ Level::GetCellSize() };
 

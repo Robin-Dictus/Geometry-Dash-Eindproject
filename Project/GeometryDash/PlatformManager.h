@@ -24,6 +24,8 @@ private:
 	Texture* m_pTileTexture2{};
 	Texture* m_pTileTexture3{};
 
+	Texture* m_pLavaTileTexture{};
+
 	Texture* m_pFloorTexture{};
 
 	Texture* m_pSideTexture1{};

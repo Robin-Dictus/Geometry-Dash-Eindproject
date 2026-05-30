@@ -42,7 +42,7 @@ Platform:1,11,256,8,False,1,40
 Platform:1,6,252,0,False,1,41
 Platform:1,5,256,0,False,1,42
 Platform:8,7,262,0,False,0,43
-Platform:3,1,266,11,True,1,44
+Platform:4,1,265.4,11,True,1,44
 Platform:2,2,271,12,True,1,45
 Platform:1,8,273,0,False,0,46
 Platform:2,7,276,0,False,0,47
@@ -91,7 +91,7 @@ Platform:1,5,403,6,False,0,89
 Platform:12,2,413,2,False,0,90
 Platform:12,2,415,11,False,0,91
 Platform:1,5,415,6,False,0,92
-Platform:11,1,404,12,True,0,93
+Platform:90,2,370,11.2,True,3,93
 Platform:1,5,418,4,False,0,94
 Platform:1,5,421,6,False,0,95
 Platform:1,5,424,4,False,0,96
@@ -100,7 +100,7 @@ Platform:7,2,433,11,False,0,98
 Platform:1,5,433,6,False,0,99
 Platform:1,5,436,4,False,0,100
 Platform:1,5,439,6,False,0,101
-Platform:7,4,206,0,False,1,102
+Platform:6,4,206,0,False,1,102
 Platform:1,5,338,-0.2,False,0,103
 Platform:1,5,340,-0.1,False,0,104
 Platform:1,5,344,0.1,False,0,105
@@ -116,19 +116,19 @@ Platform:1,5,350,0.3,False,0,114
 Platform:1,5,343,8.4,False,0,115
 Platform:1,5,347,8.1,False,0,116
 Platform:1,5,351,8.1,False,0,117
-Platform:2,2,458.5,7.5,True,1,118
-Platform:1,3,459,9,True,0,119
-Platform:36,1,459,12,True,1,120
-Platform:3,1,466.6,7,True,1,121
-Platform:1,1,472.5,5.9,True,1,122
-Platform:2,3,467.1,4,True,1,123
-Platform:3,3,495,10,True,1,124
-Platform:18,1,453,2.4,True,0,125
-Platform:30,1,471,2,True,1,126
+Platform:2,2,458.5,7,True,1,118
+Platform:1,3,459,9,True,3,119
+Platform:36,3,459,11,True,1,120
+Platform:3,2,466.6,6.1,True,1,121
+Platform:1,1,472.5,5,True,1,122
+Platform:2,4,467,2.8,True,3,123
+Platform:3,5,495,10,True,1,124
+Platform:30,2,441,1.5,True,3,125
+Platform:66,2,470,1,True,3,126
 Platform:3,2,495,3,True,1,127
 Platform:4,5,535,0,False,2,128
 Platform:3,5,535,8,True,2,129
-Platform:37,1,498,12,True,1,130
+Platform:37,3,498,11,True,1,130
 Platform:4,4,323.6,10,True,1,133
 Platform:1,4,541,0,False,2,134
 Platform:2,6,545,0,False,2,135
@@ -161,12 +161,12 @@ Platform:5,1,208,4,False,1,161
 Platform:5,1,735,0,False,1,162
 Platform:2,1,52,4,False,0,163
 Platform:1,1,52,3,False,0,164
-Platform:2,2,480,7,True,1,165
-Platform:2,4,482,3,True,1,166
+Platform:2,2,480,6,True,1,165
+Platform:2,3,482,3,True,1,166
 Platform:1,1,489,7,True,1,167
 Platform:3,1,489,8,True,1,168
-Platform:1,1,490,9,True,0,169
-Platform:6,2,488,10,True,1,170
+Platform:1,1,490,9,True,1,169
+Platform:3,1,488,10,True,1,170
 Platform:4,3,799,0,False,2,170
 Platform:2,4,801,7,False,2,172
 Platform:1,6,807,-2,False,2,173
@@ -204,6 +204,56 @@ Platform:1,5,865,11,False,2,237
 Platform:1,6,872,8,False,2,239
 Platform:1,5,903,10,False,2,241
 Platform:2,6,897,10,False,2,243
+Platform:2,1,21.9,-0.4,True,3,244
+Platform:4,1,25.1,-0.4,True,3,246
+Platform:4,1,37,-0.3,True,3,248
+Platform:4,1,42,-0.3,True,3,250
+Platform:3,2,53,-0.6,True,3,252
+Platform:3,2,62,-0.7,True,3,254
+Platform:10,2,70,-0.7,True,3,255
+Platform:181,2,81,-0.6,True,3,257
+Platform:3,7,270,-1,True,3,259
+Platform:2,7,274,-1.4,True,3,261
+Platform:2,7,278,-1.8,True,3,263
+Platform:4,6,281,-1,True,3,265
+Platform:3,5,286,-0.4,True,3,267
+Platform:3,5,292,-0.5,True,3,269
+Platform:3,5,296,-0.8,True,3,271
+Platform:10,4,301,-1.6,True,3,273
+Platform:3,3,313,-0.6,True,3,275
+Platform:5,3,318,-0.6,True,3,277
+Platform:32,2,327,0,True,3,279
+Platform:75,2,365,1.1,True,3,281
+Platform:20,3,539,0,True,3,285
+Platform:12,1,565,0,True,3,287
+Platform:5,1,565,1,True,3,289
+Platform:4,1,570,0.6,True,3,291
+Platform:4,1,564.5,2,True,3,293
+Platform:3,1,588,-0.6,True,3,297
+Platform:3,2,593,-0.4,True,3,299
+Platform:2,3,599,-0.5,True,3,301
+Platform:12,2,602,-0.4,True,3,303
+Platform:4,1,619,0,True,3,305
+Platform:7,1,624,0,True,3,307
+Platform:13,2,665,0,True,3,309
+Platform:22,1,706,0,True,3,311
+Platform:15,2,748,-0.5,True,3,313
+Platform:24,1,775,-0.4,True,3,315
+Platform:29,1,803,0,True,3,317
+Platform:17,2,836,-0.5,True,3,319
+Platform:14,3,856,0,True,3,321
+Platform:2,3,871,-0.2,True,3,323
+Platform:18,3,874,-0.5,True,3,325
+Platform:2,5,186.4,1,True,3,326
+Platform:1,6,192.5,1,True,3,328
+Platform:1,8,230.5,1,True,3,330
+Platform:3,7,234.5,1,True,3,332
+Platform:2,1,242,11.7,True,1,334
+Platform:1,6,242.5,12.7,True,3,336
+Platform:1,5,239.4,14,True,3,338
+Platform:2,1,238.8,13,True,1,340
+Platform:3,6,266,12,True,3,342
+Platform:1,5,271.5,14,True,3,344
 Orb:83,4,6
 Orb:109,5,5
 Orb:130,6,1
@@ -299,63 +349,6 @@ Spike:50,50,202,0,False
 Spike:50,50,203,0,False
 Spike:50,50,204,0,False
 Spike:50,50,205,0,False
-Spike:50,50,542,2,False
-Spike:50,50,543,2,False
-Spike:50,50,544,2,False
-Spike:50,50,539,2,False
-Spike:50,50,540,2,False
-Spike:50,50,547,2,False
-Spike:50,50,548,2,False
-Spike:50,50,565,2.1,False
-Spike:50,50,566,2,False
-Spike:50,50,567,1.9,False
-Spike:50,50,568,1.8,False
-Spike:50,50,569,1.7,False
-Spike:50,50,570,1.6,False
-Spike:50,50,571,1.5,False
-Spike:50,50,572,1.4,False
-Spike:50,50,573,1.2,False
-Spike:50,50,574,1.1,False
-Spike:50,50,575,1,False
-Spike:50,50,576,0.9,False
-Spike:50,50,588,0,False
-Spike:50,50,589,0,False
-Spike:50,50,590,0,False
-Spike:50,50,593,1,False
-Spike:50,50,594,1.2,False
-Spike:50,50,595,1,False
-Spike:50,50,599,2,False
-Spike:50,50,600,2,False
-Spike:50,50,602,1,False
-Spike:50,50,603,1,False
-Spike:50,50,604,1,False
-Spike:50,50,605,1,False
-Spike:50,50,606,1,False
-Spike:50,50,607,1,False
-Spike:50,50,609,1,False
-Spike:50,50,608,1,False
-Spike:50,50,610,1,False
-Spike:50,50,611,1,False
-Spike:50,50,612,1,False
-Spike:50,50,619,0,False
-Spike:50,50,620,0,False
-Spike:50,50,621,0,False
-Spike:50,50,622,0,False
-Spike:50,50,748,0,False
-Spike:50,50,749,0,False
-Spike:50,50,750,0,False
-Spike:50,50,751,0,False
-Spike:50,50,752,0,False
-Spike:50,50,753,0,False
-Spike:50,50,755,0,False
-Spike:50,50,754,0,False
-Spike:50,50,756,0,False
-Spike:50,50,757,0,False
-Spike:50,50,758,0,False
-Spike:50,50,759,0,False
-Spike:50,50,760,0,False
-Spike:50,50,761,0,False
-Spike:50,50,762,0,False
 Spike:25,25,767,5,False
 Spike:25,25,770,3.5,True
 Spike:50,50,837,5,True
@@ -372,7 +365,6 @@ Spike:25,25,740,4,False
 Spike:25,25,740.5,4,False
 Spike:25,25,767.4,5,False
 Spike:25,25,770.5,3.5,True
-Spike:50,50,613,1,False
 Spike:50,50,872,7,True
 Spike:50,50,903,9,True
 Spike:50,50,897,9,True
@@ -397,19 +389,36 @@ Spike:16.5,16.5,400.2,9,False
 Spike:16.5,16.5,403,5.7,True
 Spike:16.5,16.5,403.3,5.7,True
 Spike:16.5,16.5,403.6,5.7,True
-Spike:50,50,407,2,False
-Spike:50,50,408,2,False
-Spike:50,50,409,2,False
-Spike:50,50,410,2,False
-Spike:50,50,411,2,False
-Spike:50,50,412,2,False
+Spike:16.5,16.5,415,5.7,True
+Spike:16.5,16.5,415.3,5.7,True
+Spike:16.5,16.5,415.6,5.7,True
+Spike:16.5,16.5,418,9,False
+Spike:16.5,16.5,418.3,9,False
+Spike:16.5,16.5,418.6,9,False
+Spike:16.5,16.5,421,5.7,True
+Spike:16.5,16.5,421.3,5.7,True
+Spike:16.5,16.5,421.6,5.7,True
+Spike:16.5,16.5,424,9,False
+Spike:16.5,16.5,424.3,9,False
+Spike:16.5,16.5,424.6,9,False
+Spike:16.5,16.5,433,5.7,True
+Spike:16.5,16.5,433.3,5.7,True
+Spike:16.5,16.5,433.6,5.7,True
+Spike:16.5,16.5,436,9,False
+Spike:16.5,16.5,436.3,9,False
+Spike:16.5,16.5,436.6,9,False
+Spike:16.5,16.5,439,5.7,True
+Spike:16.5,16.5,439.3,5.7,True
+Spike:16.5,16.5,439.6,5.7,True
+Spike:16.5,16.5,585,0,False
+Spike:33,33,585.3,0,False
 Portal:93,3.6,0,0
 Portal:217.5,9.6,270,1
 Portal:245.6,8.4,0,1
 Portal:359.4,6.1,0,9
 Portal:453,6.6,0,5
-Portal:473,7.6,0,2
-Portal:496,6.7,0,3
+Portal:473,6.7,0,2
+Portal:496,6.2,0,3
 Portal:537,5,0,7
 Portal:627,3.4,0,6
 Portal:727,2.6,0,9
@@ -435,7 +444,7 @@ Bg Trigger:359.4,1,0,0.6235294,0
 Bg Trigger:360.4,0.3647059,0,0.1098039,1
 Bg Trigger:371,0.04705882,0,0.3647059,8
 Bg Trigger:313,0.05098039,0,0.1647059,3
-Bg Trigger:1.7,0.6078432,0,0.6705883,4
+Bg Trigger:-1,0.6078432,0,0.6705883,4
 Bg Trigger:131,0.2784314,0,0.1333333,5
 Bg Trigger:346,0,0,0.04705882,1.5
 Bg Trigger:452,1,0,0,0
@@ -446,7 +455,7 @@ Bg Trigger:531,1,0,0,0
 Bg Trigger:534,0.3490196,0,0,1
 Bg Trigger:537,1,1,1,0
 Bg Trigger:538,0.2666667,0.2666667,0.2666667,1
-Bg Trigger:1.4,0.3647059,0,0.3058824,0
+Bg Trigger:-1,0.3647059,0,0.3058824,0
 Bg Trigger:627,1,0.3058824,0,0
 Bg Trigger:628,0.5568628,0,0,1
 Bg Trigger:676,1,0,0,0
@@ -454,26 +463,32 @@ Bg Trigger:700,0,0,0,4
 Bg Trigger:727,0.6352941,0,0,0
 Bg Trigger:754,0.6745098,0,0,0
 Bg Trigger:768,1,0,0,0
-Bg Trigger:782.5,0.5294118,0.5294118,0.5294118,0
-Bg Trigger:832.7,1,1,1,0
-Bg Trigger:833.7,0.5568628,0,0,1
+Bg Trigger:782.1,0.5294118,0.5294118,0.5294118,0
+Bg Trigger:833,1,1,1,0
+Bg Trigger:833,0.5568628,0,0,1
 Bg Trigger:677,0.5333334,0,0,1
-Bg Trigger:783.5,0.2666667,0.2666667,0.2666667,1.5
+Bg Trigger:782.6,0.2666667,0.2666667,0.2666667,1.5
 Bg Trigger:599.4,0.1529412,0.1529412,0.1529412,4
-Fg Trigger:359.2,1,0,0.6784314,0,0
+Fg Trigger:359.4,1,0,0.6784314,0,0
 Fg Trigger:535,0.4784314,0.4784314,0.4784314,0,0
 Fg Trigger:448,0.7764706,0,0.2705882,0,0
 Fg Trigger:453,0.6901961,0,0,0,0
 Fg Trigger:625.5,0.6627451,0,0.0627451,0,0
 Fg Trigger:727,1,0,0,0.2,0
 Fg Trigger:782.5,1,0,0,0,0
-Fg Trigger:0,0.4784314,0,0.1058824,0,1
-Fg Trigger:0.2,0.7764706,0,0.2705882,0,0
+Fg Trigger:-1,0.4784314,0,0.1058824,0,1
+Fg Trigger:-1,0.7764706,0,0.2705882,0,0
 Fg Trigger:537,1,1,1,0,2
 Fg Trigger:538,0.5137255,0.5137255,0.5137255,0.5,2
 Fg Trigger:625.8,0.6627451,0,0.0627451,0,1
-Fg Trigger:832.6,1,0,0.2627451,0,2
-Fg Trigger:833.6,0.6078432,0,0.1607843,0.5,2
+Fg Trigger:832.7,1,0,0.2627451,0,2
+Fg Trigger:833,0.6078432,0,0.1607843,0.5,2
+Fg Trigger:537,0,0,0,0,3
+Fg Trigger:626,1,0.4078431,0,0,3
+Fg Trigger:782.5,0,0,0,0,3
+Fg Trigger:832.6,1,0.4078431,0,0,3
+Fg Trigger:-1,1,0.4156863,0,0,3
+Fg Trigger:-1,0.454902,0,0.6078432,0,2
 Pulse Trigger:23,1,1,1.2,0.2,0,0.5,False,False
 Pulse Trigger:34.5,1,1,1.2,0.2,0,0.5,False,False
 Pulse Trigger:113,1,1,1.4,0,0.1,0.5,False,False
@@ -512,7 +527,7 @@ Pulse Trigger:425,0.8352941,0,1,0,0.2,0.8,False,True
 Pulse Trigger:436,0.8352941,0,1,0,0.2,0.8,False,True
 Pulse Trigger:446,1,1,0.7,0,0.3,0.7,False,False
 Pulse Trigger:459,1,0,0,0.2,0,0.8,False,True
-Pulse Trigger:472.5,1,0,0.3529412,0,0.2,0.8,False,True
+Pulse Trigger:472,1,0,0.3529412,0,0.2,0.8,False,True
 Pulse Trigger:479,1,0,0,0.2,0,0.8,False,True
 Pulse Trigger:484,1,0,0,0.2,0,0.8,False,True
 Pulse Trigger:495,1,0,0.3411765,0,0.2,0.8,False,True
@@ -563,7 +578,7 @@ Fg Pulse Trigger:425,1,0.7,2,0,0.2,0.5,False,False,0
 Fg Pulse Trigger:436,1,0.7,2,0,0.2,0.5,False,False,0
 Fg Pulse Trigger:446,1,0,0.8,0,0.3,0.7,False,False,1
 Fg Pulse Trigger:457.4,1,1,1.5,0.2,0,0.8,False,False,1
-Fg Pulse Trigger:472.4,1,1,2,0,0.2,0.8,False,False,1
+Fg Pulse Trigger:472,1,1,2,0,0.2,0.8,False,False,1
 Fg Pulse Trigger:495,1,1,2,0,0.2,0.8,False,False,1
 Fg Pulse Trigger:524,1,1,2,0,0.2,0.8,False,False,1
 Fg Pulse Trigger:515,1,1,2,0,0.2,0.8,False,False,1
@@ -585,12 +600,24 @@ Fg Pulse Trigger:715,1,0.3921569,0,0,0.2,1,False,True,0
 Fg Pulse Trigger:727,1,0,0.8078431,0,0.2,0.6,False,True,1
 Fg Pulse Trigger:754,1,0,0.8078431,0,0.2,0.8,False,True,1
 Fg Pulse Trigger:768,255,0,206,0,0.2,0.8,False,False,1
-Fg Pulse Trigger:782.6,0.372549,0.372549,0.372549,0,3,0.8,False,True,0
-Fg Pulse Trigger:832.7,1,0.7333333,0.8156863,0,0.2,1,False,True,2
+Fg Pulse Trigger:782.7,0.372549,0.372549,0.372549,0,3,0.8,False,True,0
+Fg Pulse Trigger:833.2,1,0.7333333,0.8156863,0,0.2,1,False,True,2
 Fg Pulse Trigger:846.8,0.8078431,0.172549,1,0,0.4,1,False,True,2
 Fg Pulse Trigger:865,0.6627451,0,1,0,0.3,0.8,False,True,2
 Fg Pulse Trigger:876,0.6627451,0,1,0,0.4,1,False,True,2
 Fg Pulse Trigger:895,0.6627451,0,1,0,0.4,1,False,True,2
+Fg Pulse Trigger:195,1,0,0.6,0.1,0.5,0,False,False,3
+Fg Pulse Trigger:201.4,1,0,0.6,0,0.1,0.7,False,False,3
+Fg Pulse Trigger:240.3,1,0,0.6,0.1,0.55,0,False,False,3
+Fg Pulse Trigger:245.6,1,0,0.6,0,0.1,0.7,False,False,3
+Fg Pulse Trigger:832.8,0.9333333,0.9333333,0.9333333,0,0.2,0.8,False,True,3
+Fg Pulse Trigger:846.9,1,0.6,1.5,0,0.4,1,False,False,3
+Fg Pulse Trigger:353,1,0,0.6,0,0.1,0.7,False,False,3
+Rotate Trigger:463,4.5,720,165
+Rotate Trigger:470,4.5,-720,166
+Rotate Trigger:483,4,-720,167
+Rotate Trigger:495,4.5,720,169
+Rotate Trigger:495,4.5,-720,168
 Speed Trigger:627,3.4,0,2
 Speed Trigger:655.7,2.5,45,1
 Speed Trigger:675.5,4.5,337,2
@@ -607,7 +634,7 @@ Move Trigger:518,0.3,0,-5.5,False,89
 Move Trigger:525,0.3,0,0,False,89
 Move Trigger:519,0.3,0,-5.5,False,90
 Move Trigger:526,0.3,0,0,False,90
-Move Trigger:177,0.4,0,6.25,False,91
+Move Trigger:177,0.2,0,6.25,False,91
 Move Trigger:179.8,1,-10,6.25,False,91
 Move Trigger:520,0.3,0,-5.5,False,115
 Move Trigger:527,0.3,0,0,False,115
@@ -649,6 +676,9 @@ Move Trigger:527,0.3,0,5.5,False,161
 Move Trigger:534,0.3,0,0,False,161
 Move Trigger:527,0.3,0,-5.5,False,163
 Move Trigger:534,0.3,0,0,False,163
+Move Trigger:488,3,0,-5,False,167
+Move Trigger:500,3,0,3.5,False,168
+Move Trigger:500,3,0,3.5,False,169
 Move Trigger:791,2.5,0,-1,True,173
 Move Trigger:791.2,2.5,0,-1,True,175
 Move Trigger:795.2,2.5,0,1,True,177
@@ -657,6 +687,9 @@ Move Trigger:799,2.5,0,-1,True,181
 Move Trigger:799.1,2.5,0,-1,True,183
 Move Trigger:803,2.5,0,1,True,185
 Move Trigger:803,2.5,0,1,True,187
+Move Trigger:178,5.8,0,5.6,True,257
+Move Trigger:213,2,0,6.6,True,257
+Move Trigger:234.6,2.5,0,3.6,True,257
 Line Obstacle:81,6.4,85,6.4
 Line Obstacle:82.3,2.7,85.3,2.7
 Line Obstacle:87.4,2.7,90.4,2.7
@@ -701,31 +734,36 @@ Line Obstacle:830.7,7,831.7,5.8
 Line Obstacle:857,4.2,858,4.6
 Line Obstacle:876,11.6,877,9.8
 Line Obstacle:888.3,11.9,891.3,10.7
-Fireball:523,14,87,180
-Fireball:524,14,88,180
-Fireball:525,14,89,180
-Fireball:526,14,90,180
+Fireball:523,13.5,87,180
+Fireball:524,13.5,88,180
+Fireball:525,13.5,89,180
+Fireball:526,13.5,90,180
 Fireball:187,-3,91,90
-Fireball:527,14,115,180
-Fireball:528,14,117,180
-Fireball:529,14,119,180
-Fireball:530,14,121,180
-Fireball:531,14,123,180
-Fireball:523,0,125,0
-Fireball:524,0,127,0
-Fireball:525,0,129,0
-Fireball:526,0,131,0
-Fireball:527,0,133,0
-Fireball:528,0,135,0
-Fireball:529,0,137,0
-Fireball:530,0,139,0
-Fireball:531,0,141,0
-Fireball:532,0,153,0
-Fireball:532,14,155,180
-Fireball:533,0,157,0
-Fireball:533,14,159,180
-Fireball:534,0,161,0
-Fireball:534,14,163,180
+Fireball:527,13.5,115,180
+Fireball:528,13.5,117,180
+Fireball:529,13.5,119,180
+Fireball:530,13.5,121,180
+Fireball:531,13.5,123,180
+Fireball:523,-0.6,125,0
+Fireball:524,-0.6,127,0
+Fireball:525,-0.6,129,0
+Fireball:526,-0.6,131,0
+Fireball:527,-0.6,133,0
+Fireball:528,-0.6,135,0
+Fireball:529,-0.6,137,0
+Fireball:530,-0.6,139,0
+Fireball:531,-0.6,141,0
+Fireball:532,-0.6,153,0
+Fireball:532,13.5,155,180
+Fireball:533,-0.6,157,0
+Fireball:533,13.5,159,180
+Fireball:534,-0.6,161,0
+Fireball:534,13.5,163,180
+Spinning Fire:480.2,2.4,165,0
+Spinning Fire:488.7,2.9,166,0
+Spinning Fire:500,5,167,1
+Spinning Fire:511,7,168,2
+Spinning Fire:511,4,169,2
 Shake Trigger:91,10,0.3
 Shake Trigger:180,12,0.4
 Shake Trigger:359.4,12,0.25
@@ -736,7 +774,7 @@ Shake Trigger:413.3,4,0.2
 Shake Trigger:425,4,0.2
 Shake Trigger:436,4,0.2
 Shake Trigger:452,4,0.2
-Shake Trigger:472.5,6,0.2
+Shake Trigger:472,6,0.2
 Shake Trigger:495,0,0
 Shake Trigger:495,6,0.2
 Shake Trigger:515,4,0.2
@@ -760,3 +798,4 @@ Shake Trigger:370,4,0.2
 Fg Color:0.7764706,0,0.2705882,0
 Fg Color:0.6627451,0,0.1647059,1
 Fg Color:0.454902,0,0.6078432,2
+Fg Color:1,0.4156863,0,3

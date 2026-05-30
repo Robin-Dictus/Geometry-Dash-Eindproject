@@ -5,8 +5,8 @@
 Vector2f Camera::m_POSITION{ 0.f, 0.f };
 Vector2f Camera::m_DrawPosition{ 0.f, 0.f };
 Tween Camera::m_ShakeTween{};
-float Camera::m_ScreenWidth{};
-float Camera::m_ScreenHeight{};
+float Camera::m_ScreenWidth{ 1000.f };
+float Camera::m_ScreenHeight{ 500.f };
 
 float Camera::m_ShakeAmplitude{ 0.f };
 float Camera::m_ShakeDuration{ 0.f };

@@ -11,6 +11,9 @@
 #include <iostream>
 
 float Level::m_GridCellSize{ 50.f };
+float Level::m_StartGridX{ 4.f };
+float Level::m_StartGridY{ 2.f };
+
 const Color4f Level::m_StartColor{ 93.f / 255.f, 0.f, 78.f / 255.f, 1.f };
 Color4f Level::m_CurrentColor{ Level::m_StartColor };
 
@@ -144,7 +147,7 @@ SoundStream* Level::GetBgMusic() const
 	return m_BgMusic;
 }
 
-Vector2f Level::GetStartPos() const
+Vector2f Level::GetPlayerStartPos() const
 {
 	return m_PlayerStartPosition;
 }
@@ -180,6 +183,15 @@ std::vector<ForegroundColor*> Level::GetForegrounds() const
 	return m_ForegroundColors;
 }
 
+Vector2f Level::GetStartPosition()
+{
+	return Vector2f
+	{
+		m_StartGridX * m_GridCellSize,
+		m_StartGridY * m_GridCellSize,
+	};
+}
+
 #pragma endregion Getters
 
 #pragma region Setters
@@ -198,11 +210,13 @@ void Level::SetWidthHeight(float width, float height)
 {
 	m_WindowWidth = width;
 	m_WindowHeight = height;
+
+	
 }
 
 void Level::SetCellSize(float windowHeight)
 {
-	m_GridCellSize = windowHeight;
+	m_GridCellSize = windowHeight / 10.f;
 }
 
 #pragma endregion Setters
@@ -293,7 +307,7 @@ void Level::UpdatePlatforms(float deltaTime)
 	
 	for (Platform* pPlatform : m_PlatformVector)
 	{
-		if (IsOnScreen(pPlatform->GetRect()))
+		if (IsOnScreen(pPlatform->GetRect()) || pPlatform->IsObstacle())
 		{
 			pPlatform->Update();
 			const Vector2f collisionResult{ pPlatform->DetectPlayerCollision(this) };
@@ -425,9 +439,23 @@ void Level::DrawPlatforms() const
 {
 	for (const Platform* platform : m_PlatformVector)
 	{
-		if (IsOnScreen(platform->GetRect()))
+		if (platform->IsObstacle())
 		{
-			platform->Draw();
+			if (IsOnScreen(platform->GetRect()))
+			{
+				platform->Draw();
+			}
+		}
+	}
+
+	for (const Platform* platform : m_PlatformVector)
+	{
+		if (!platform->IsObstacle())
+		{
+			if (IsOnScreen(platform->GetRect()))
+			{
+				platform->Draw();
+			}
 		}
 	}
 }
@@ -489,9 +517,9 @@ void Level::DrawPlayerSpeedModifiers() const
 
 void Level::Update(float deltaTime)
 {
-	if (m_pPlayer->GetInput()->GetKeyDown(SDL_SCANCODE_R))
+	if (m_pPlayer->GetInput()->GetKeyDown(SDL_SCANCODE_R) && m_pPlayer->HasWon())
 	{
-		KillPlayer();
+		Reset();
 	}
 
 	UpdateObstacles(deltaTime);
@@ -507,9 +535,9 @@ void Level::Update(float deltaTime)
 
 void Level::Draw() const
 {
-	DrawObstacles();
 	DrawPads();
 	DrawPlatforms();
+	DrawObstacles();
 	DrawWavePlatforms();
 	DrawOrbs();
 	DrawPlayerSpeedModifiers();

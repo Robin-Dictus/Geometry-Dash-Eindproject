@@ -365,7 +365,9 @@ void Player::HandleMovementState()
 	int index{ static_cast<int>(m_SpeedState) };
 	m_Speed = m_SpeedValues[index];
 
-	m_Speed *= m_Direction;
+	const float speedScaling{ Level::GetCellSize() / 50.f };
+
+	m_Speed *= m_Direction * speedScaling;
 }
 
 void Player::HandleGameModeState(float deltaTime)

@@ -7,7 +7,7 @@
 
 Wave::Wave()
 {
-	SetRadius(15.f);
+	SetRadius(Level::GetCellSize() * 0.3f);
 }
 
 void Wave::Update(float deltaTime, Input* pInput)

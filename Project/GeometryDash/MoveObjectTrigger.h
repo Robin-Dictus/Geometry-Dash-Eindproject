@@ -5,16 +5,19 @@
 
 class Player;
 
-class MoveObjectTrigger : public Trigger
+class MoveObjectTrigger final : public Trigger
 {
 public:
 	explicit MoveObjectTrigger(float xPos, Player* pPlayer, Vector2f* positionRef, const Vector2f& targetPosition, float duration);
 	~MoveObjectTrigger();
 	
 	void Update(float deltaTime) override;
+
+	void Reset() override;
 	
 private:
 	Vector2f* m_pPosition;
+	Vector2f m_OriginalPosition;
 	Vector2f m_TargetPosition{};
 
 	Tween m_RefToTargetTweenX{};

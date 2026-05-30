@@ -46,6 +46,6 @@ private:
 	float m_JumpPowerSpider{};
 	float m_JumpPowerRobot{};
 	
-	float m_PixelSize{ 30.f };
+	float m_PixelSize{ Level::GetCellSize() };
 
 };

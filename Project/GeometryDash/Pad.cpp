@@ -11,7 +11,7 @@ Pad::Pad(const Vector2f& position, Level* level, Texture* texture, bool flipped)
 	, m_pTexture{ texture }
 	, m_Flipped{ flipped }
 {
-	m_PixelSize = m_pLevel->GetCellSize();
+	m_PixelSize = Level::GetCellSize();
 
 	SetFlipped(flipped);
 }
@@ -25,12 +25,14 @@ Pad::Pad(float x, float y, Level* level, Texture* texture)
 void Pad::SetTargetHeight(float power, float spiderPower, float robotPower)
 {
 	const float gravityStrength{ GameMode::GetGravityStrength() };
+	const float tileSize{ Level::GetCellSize() };
+
 	m_TargetHeight = power;
 
-	m_JumpPower = std::sqrt(2.f * gravityStrength * m_TargetHeight * 50.f);
+	m_JumpPower = std::sqrt(2.f * gravityStrength * m_TargetHeight * tileSize);
 	m_JumpPowerCube = m_JumpPower;
-	m_JumpPowerSpider = std::sqrt(2.f * gravityStrength * spiderPower * 50.f);
-	m_JumpPowerRobot = std::sqrt(2.f * gravityStrength * robotPower * 50.f);
+	m_JumpPowerSpider = std::sqrt(2.f * gravityStrength * spiderPower * tileSize);
+	m_JumpPowerRobot = std::sqrt(2.f * gravityStrength * robotPower * tileSize);
 }
 
 void Pad::Draw() const
@@ -159,7 +161,7 @@ Rectf Pad::GetBounds() const
 
 	if (m_Flipped)
 	{
-		bounds.bottom += 50;
+		bounds.bottom += Level::GetCellSize();
 	}
 
 	return bounds;

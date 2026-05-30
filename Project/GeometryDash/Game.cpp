@@ -16,18 +16,31 @@ Game::~Game( )
 
 void Game::Initialize()
 {
+	m_Level->SetCellSize(BaseGame::GetViewPort().height);
+
 	m_IsLoading = true;
 
 	m_pBgTexture = new Texture{ "bg.png" };
 
-	m_pPlayer = new Player{ BaseGame::GetViewPort().width * 0.2f, 125.f };
-	
-	m_pBackground = new Background{ m_pPlayer, m_pBgTexture };
+	const float startX{ 200.f };
+	const float startY{ 125.f };
 
+	const Vector2f testingPosition
+	{
+		startX + (337.f * 50.f),
+		startY + (320.f)
+	};
+
+	m_pPlayer = new Player{ BaseGame::GetViewPort().width * 0.2f, 125.f };
+
+	//m_pPlayer = new Player{ testingPosition };
+	
 	m_Level = new Level
 	{
 		m_pPlayer
 	};
+
+	m_pBackground = new Background{ m_pPlayer, m_pBgTexture };
 
 	m_Camera = new Camera{ BaseGame::GetViewPort().width, BaseGame::GetViewPort().height };
 
@@ -101,7 +114,7 @@ void Game::Draw( ) const
 		ClearBackground();
 
 		m_pBackground->Draw();
-		m_Camera->Aim(1000, 200.f, m_pPlayer->GetShape().center);
+		m_Camera->Aim(BaseGame::GetViewPort().width, 200.f, m_pPlayer->GetShape().center);
 		m_Level->Draw();
 
 		m_Camera->Reset();

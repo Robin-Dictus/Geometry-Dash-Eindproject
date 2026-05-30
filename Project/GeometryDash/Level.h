@@ -21,7 +21,7 @@ public:
 	Level(Player* player);
 	~Level();
 	
-	Vector2f GetStartPos() const;
+	Vector2f GetPlayerStartPos() const;
 
 	void AddObstacle(Obstacle* obstacle);
 	void AddOrb(Orb* orb);
@@ -51,6 +51,8 @@ public:
 	std::vector<Platform*> GetPlatforms() const;
 	std::vector<ForegroundColor*> GetForegrounds() const;
 
+	static Vector2f GetStartPosition();
+
 	void Update(float deltaTime);
 	void Draw() const;
 
@@ -77,6 +79,9 @@ private:
 
 	float m_WindowWidth{};
 	float m_WindowHeight{};
+
+	static float m_StartGridX;
+	static float m_StartGridY;
 
 	static float m_GridCellSize;
 

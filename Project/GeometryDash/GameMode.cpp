@@ -4,6 +4,7 @@
 #include "Camera.h"
 #include "Input.h"
 #include "Texture.h"
+#include "Level.h"
 #include <iostream>
 
 float GameMode::m_GRAVITYSTRENGTH{ 3888.f };
@@ -11,8 +12,13 @@ const SDL_Scancode GameMode::m_JumpKey{ SDL_SCANCODE_SPACE };
 
 GameMode::GameMode()
 {
-	m_GravityStrength = m_GRAVITYSTRENGTH;
+	const float scaling{ Level::GetCellSize() / 50.f };
 
+	m_GravityStrength = m_GRAVITYSTRENGTH * scaling;
+
+	m_TerminalVelocity = -1000.f * scaling;
+
+	m_Radius = Level::GetCellSize() / 2;
 	m_DefaultRadius = m_Radius;
 	m_MiniRadius = m_Radius * 0.66f;
 }
@@ -158,7 +164,9 @@ void GameMode::SetPosition(const Vector2f& position)
 
 float GameMode::GetGravityStrength()
 {
-	return m_GRAVITYSTRENGTH;
+	const float scaling{ Level::GetCellSize() / 50.f };
+
+	return m_GRAVITYSTRENGTH * scaling;
 }
 
 Vector2f GameMode::GetPosition() const

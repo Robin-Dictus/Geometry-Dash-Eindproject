@@ -21,7 +21,7 @@ void Spike::UpdateVertices()
 		Vector2f{ m_Width, m_Height * m_Flipped },
 	};
 
-	SetVertices(vertices);
+	SetVertices(vertices, true);
 }
 
 void Spike::Update(float deltaTime)

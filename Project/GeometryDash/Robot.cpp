@@ -92,8 +92,8 @@ void Robot::ExecuteBehaviour(float deltaTime)
 
 	if (m_IsJumping)
 	{
-		m_JumpTimer += deltaTime;
 		SetVelocity(GetVelocity().x, m_JumpStrength);
+		m_JumpTimer += deltaTime;
 	}
 }
 

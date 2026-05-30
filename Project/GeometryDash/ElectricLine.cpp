@@ -1,12 +1,14 @@
 #include "pch.h"
 #include "ElectricLine.h"
 #include "Player.h"
+#include "Level.h"
 #include "HSV4f.h"
 
 ElectricLine::ElectricLine(const Vector2f& firstPosition, const Vector2f& secondPosition)
 	: Obstacle(firstPosition, "", -1)
 	, m_FirstPointPos{ firstPosition }
 	, m_SecondPointPos{ secondPosition }
+	, m_ElectricityThickness{ 4.f * Level::GetCellSize() / 50.f }
 {
 }
 

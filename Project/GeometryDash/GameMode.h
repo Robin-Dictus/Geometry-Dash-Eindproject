@@ -92,7 +92,7 @@ private:
 
 	Input* m_pInput;
 
-	const float m_TerminalVelocity{ -1000.0f };
+	float m_TerminalVelocity{ -1000.0f };
 
 	Texture* m_pTexture{};
 

@@ -7,8 +7,11 @@
 #include "FgPulseColorTrigger.h"
 #include "BgPulseColorTrigger.h"
 #include "MoveObjectTrigger.h"
+#include "RotateTrigger.h"
 #include "ShakeCameraTrigger.h"
 #include "FinishTrigger.h"
+
+#include "SpinningFire.h"
 
 #include "Obstacle.h"
 #include "Camera.h"
@@ -46,10 +49,8 @@ void TriggerManager::LoadNewBgTrigger(std::stringstream& ss)
 		float duration{ std::stof(durationStr) };
 		
 		const float cellSize{ Level::GetCellSize() };
-		const float startX{ 200.f };
-		const float startY{ 100.f };
-
-		const float positionX{ startX + (gridX + 0.5f) * cellSize };
+		
+		const float positionX{ m_StartX + (gridX + 0.5f) * cellSize };
 
 		const Color4f transColor{ red, green, blue, 1.f };
 
@@ -90,10 +91,8 @@ void TriggerManager::LoadNewFgTrigger(std::stringstream& ss)
 		int id{ std::stoi(idStr) };
 		
 		const float cellSize{ Level::GetCellSize() };
-		const float startX{ 200.f };
-		const float startY{ 100.f };
-
-		const float positionX{ startX + (gridX + 0.5f) * cellSize };
+		
+		const float positionX{ m_StartX + (gridX + 0.5f) * cellSize };
 
 		const Color4f transColor{ red, green, blue, 1.f };
 
@@ -123,10 +122,8 @@ void TriggerManager::LoadNewShakeTrigger(std::stringstream& ss)
 		float duration{ std::stof(durationStr) };
 
 		const float cellSize{ Level::GetCellSize() };
-		const float startX{ 200.f };
-		const float startY{ 100.f };
-
-		const float positionX{ startX + (gridX + 0.5f) * cellSize };
+		
+		const float positionX{ m_StartX + (gridX + 0.5f) * cellSize };
 
 		AddNewShakeTrigger(positionX, amplitude * 2.f, duration);
 	}
@@ -183,12 +180,20 @@ void TriggerManager::AddTriggers()
 				{
 					LoadNewFgPulseTrigger(ss);
 				}
+
+				if (triggerStr == "Rotate Trigger")
+				{
+					LoadNewRotationTrigger(ss);
+				}
 			}
 		}
 		levelFile.close();
 	}
 
-	FinishTrigger* finishTrigger{ new FinishTrigger{ 909.f * Level::GetCellSize(), m_pLevel->GetPlayer()}};
+	// grid pos
+	const float finishPosX{ 905.f * Level::GetCellSize() };
+
+	FinishTrigger* finishTrigger{ new FinishTrigger{ m_StartX + finishPosX, m_pLevel->GetPlayer()}};
 
 	m_pLevel->AddTrigger(finishTrigger);
 }
@@ -207,7 +212,7 @@ void TriggerManager::LoadNewMoveTrigger(std::stringstream& ss)
 
 	if (std::getline(ss, gridXStr, ',') && std::getline(ss, durationStr, ',') && std::getline(ss, targetXStr, ',') && std::getline(ss, targetYStr, ',') && std::getline(ss, isPlatformStr, ',') && std::getline(ss, idStr))
 	{
-		const float gridX{ 200 + std::stof(gridXStr) * Level::GetCellSize() };
+		const float gridX{ Level::GetStartPosition().x + std::stof(gridXStr) * Level::GetCellSize()};
 		const float duration{ std::stof(durationStr) };
 		
 		const float targetX{ std::stof(targetXStr) };
@@ -226,6 +231,28 @@ void TriggerManager::LoadNewMoveTrigger(std::stringstream& ss)
 		{
 			AddNewMoveObstacle(gridX, duration, targetX, targetY, id);
 		}
+	}
+}
+
+void TriggerManager::LoadNewRotationTrigger(std::stringstream& ss)
+{
+	std::string gridXStr{};
+	std::string durationStr{};
+
+	std::string targetRotationStr{};
+	
+	std::string idStr{};
+
+	if (std::getline(ss, gridXStr, ',') && std::getline(ss, durationStr, ',') && std::getline(ss, targetRotationStr, ',') && std::getline(ss, idStr))
+	{
+		const float gridX{ Level::GetStartPosition().x + std::stof(gridXStr) * Level::GetCellSize()};
+		const float duration{ std::stof(durationStr) };
+		
+		const float targetRot{ std::stof(targetRotationStr) };
+		
+		const int id{ std::stoi(idStr) };
+
+		AddNewRotationTrigger(gridX, duration, targetRot, id);
 	}
 }
 
@@ -265,8 +292,8 @@ void TriggerManager::LoadNewPulseTrigger(std::stringstream& ss)
 		const bool isColor{ colorStr[0] == 'T' };
 
 		const float cellSize{ Level::GetCellSize() };
-		const float startX{ 200.f };
-		const float startY{ 100.f };
+		const float startX{ Level::GetStartPosition().x };
+		const float startY{ Level::GetStartPosition().y };
 
 		const float positionX{ startX + (gridX + 0.5f) * cellSize };
 
@@ -338,8 +365,8 @@ void TriggerManager::LoadNewFgPulseTrigger(std::stringstream& ss)
 		const int id{ std::stoi(idStr) };
 
 		const float cellSize{ Level::GetCellSize() };
-		const float startX{ 200.f };
-		const float startY{ 100.f };
+		const float startX{ Level::GetStartPosition().x };
+		const float startY{ Level::GetStartPosition().y };
 
 		const float positionX{ startX + (gridX + 0.5f) * cellSize };
 
@@ -374,7 +401,6 @@ void TriggerManager::AddNewFgPulseTrigger(float xPosition, float fadeInTime, flo
 
 void TriggerManager::AddNewMovePlatform(float gridX, float duration, float targetX, float targetY, int id)
 {
-
 	std::vector<Platform*> platforms{ m_pLevel->GetPlatforms() };
 
 	int low{ 0 };
@@ -414,7 +440,6 @@ void TriggerManager::AddNewMovePlatform(float gridX, float duration, float targe
 
 void TriggerManager::AddNewMoveObstacle(float gridX, float duration, float targetX, float targetY, int id)
 {
-
 	std::vector<Obstacle*> obstacles{ m_pLevel->GetObstacles() };
 
 	int low{ 0 };
@@ -448,6 +473,39 @@ void TriggerManager::AddNewMoveObstacle(float gridX, float duration, float targe
 	};
 
 	MoveObjectTrigger* newTrigger{ new MoveObjectTrigger{ gridX, m_pLevel->GetPlayer(), obstacles[mid]->GetPosition(), targetPosition, duration } };
+
+	m_pLevel->AddTrigger(newTrigger);
+}
+
+void TriggerManager::AddNewRotationTrigger(float gridX, float duration, float targetRotation, int id)
+{
+	std::vector<Obstacle*> obstacles{ m_pLevel->GetObstacles() };
+
+	int low{ 0 };
+	int high{ static_cast<int>(obstacles.size()) - 1 };
+	int mid{};
+
+	while (low <= high)
+	{
+		mid = (high + low) / 2;
+
+		if (obstacles[mid]->GetID() == id)
+		{
+			break;
+		}
+
+		if (obstacles[mid]->GetID() < id)
+		{
+			low = mid + 1;
+		}
+
+		else
+		{
+			high = mid - 1;
+		}
+	}
+
+	RotateTrigger* newTrigger{ new RotateTrigger{ gridX, m_pLevel->GetPlayer(), dynamic_cast<SpinningFire*>(obstacles[mid])->GetRotation(), targetRotation, duration } };
 
 	m_pLevel->AddTrigger(newTrigger);
 }

@@ -3,6 +3,7 @@
 #include "SVGParser.h"
 #include "WavePlatform.h"
 #include "ForegroundColor.h"
+#include "Camera.h"
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -34,12 +35,15 @@ void PlatformManager::AddPlatforms()
 	m_pTileTexture1 = new Texture{ "platform tiles 1.png" };
 	m_pTileTexture2 = new Texture{ "platform tiles 2.png" };
 	m_pTileTexture3 = new Texture{ "platform tiles 3.png" };
+	
+	m_pLavaTileTexture = new Texture{ "lava tiles.png" };
 
 	m_pSideTexture1 = new Texture{ "tile platform 1 sides.png" };
 	
 	m_TileTextures.push_back(m_pTileTexture1);
 	m_TileTextures.push_back(m_pTileTexture2);
 	m_TileTextures.push_back(m_pTileTexture3);
+	m_TileTextures.push_back(m_pLavaTileTexture);
 
 	m_pFloorTexture = new Texture{ "floor.png" };
 
@@ -65,9 +69,11 @@ void PlatformManager::AddPlatforms()
 		levelFile.close();
 	}
 
-	Vector2f floorPosition{ 0.f, -400.f };
+	const int floorRows{ 4 };
 
-	Platform* m_pFloorPlatform{ new Platform{ 1000, 10, floorPosition, m_pFloorTexture, false, GetForegroundFromId(0) } };
+	Vector2f floorPosition{ 0.f, -(floorRows) / 2 * Level::GetCellSize() };
+
+	Platform* m_pFloorPlatform{ new Platform{ 1000, floorRows, floorPosition, m_pFloorTexture, false, GetForegroundFromId(0) } };
 
 	m_pLevel->AddPlatform(m_pFloorPlatform);
 }
@@ -103,8 +109,8 @@ void PlatformManager::AddNewPlatform(std::stringstream& ss)
 		
 		Vector2f position
 		{
-			200 + gridX * Level::GetCellSize(),
-			100 + gridY * Level::GetCellSize()
+			Level::GetStartPosition().x + gridX * Level::GetCellSize(),
+			Level::GetStartPosition().y + gridY * Level::GetCellSize()
 		};
 
 		Platform* newPlat{ new Platform{sizeX, sizeY, position, m_TileTextures[textureType], isObstacle, GetForegroundFromId(textureType), id } };

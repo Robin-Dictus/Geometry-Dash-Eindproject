@@ -88,6 +88,7 @@ void PortalManager::AddPortals()
 
 	Player* pPlayer{ m_pLevel->GetPlayer() };
 
+	// hardcoded want was moeilijk om toe te voegen in level editor toen
 	const std::vector<PortalData> portals
 	{
 		//			gridX,	gridY,	rot,			type,					gridX2,		gridY2, rot 2
@@ -96,8 +97,8 @@ void PortalManager::AddPortals()
 	};
 
 	const float cellSize{ Level::GetCellSize() };
-	const float startX{ 200.f };
-	const float startY{ 100.f };
+	const float startX{ Level::GetStartPosition().x };
+	const float startY{ Level::GetStartPosition().y };
 
 	for (int index{ 0 }; index < portals.size(); ++index)
 	{
@@ -128,8 +129,8 @@ void PortalManager::LoadNewPortal(std::stringstream& ss)
 		int type{ std::stoi(typeStr) };
 
 		const float cellSize{ Level::GetCellSize() };
-		const float startX{ 200.f };
-		const float startY{ 100.f };
+		const float startX{ Level::GetStartPosition().x };
+		const float startY{ Level::GetStartPosition().y };
 
 		const Vector2f position
 		{

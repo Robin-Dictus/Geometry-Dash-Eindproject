@@ -88,8 +88,8 @@ void PadManager::AddPads()
 void PadManager::AddPad(float gridX, float gridY, PadData::Type type, bool flipped)
 {
 	const float cellSize{ Level::GetCellSize() };
-	const float startX{ 200.f };
-	const float startY{ 100.f };
+	const float startX{ Level::GetStartPosition().x };
+	const float startY{ Level::GetStartPosition().y };
 
 	const Color4f colors[]
 	{

@@ -1,5 +1,6 @@
 #pragma once
 #include "HSV4f.h"
+#include "Level.h"
 
 class Level;
 class Background;
@@ -16,6 +17,8 @@ private:
 	Background* m_pBackground{};
 	Camera* m_pCamera{};
 
+	const float m_StartX{ Level::GetStartPosition().x };
+	
 	void LoadNewBgTrigger(std::stringstream& ss);
 	void AddNewBgTrigger(float xPosition, float duration, const Color4f& transColor);
 
@@ -35,6 +38,9 @@ private:
 
 	void AddNewMovePlatform(float gridX, float duration, float targetX, float targetY, int id);
 	void AddNewMoveObstacle(float gridX, float duration, float targetX, float targetY, int id);
+
+	void LoadNewRotationTrigger(std::stringstream& ss);
+	void AddNewRotationTrigger(float gridX, float duration, float targetRotation, int id);
 	
 	void LoadNewShakeTrigger(std::stringstream& ss);
 	void AddNewShakeTrigger(float gridX, float amplitude, float duration);

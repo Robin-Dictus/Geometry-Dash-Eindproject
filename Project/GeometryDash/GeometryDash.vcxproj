@@ -217,6 +217,7 @@ xcopy "$(ProjectDir)Resources\*.*" "$(TargetDir)" /y /d /s</Command>
     <ClCompile Include="RedPad.cpp" />
     <ClCompile Include="Robot.cpp" />
     <ClCompile Include="RobotPortal.cpp" />
+    <ClCompile Include="RotateTrigger.cpp" />
     <ClCompile Include="RoundParticleSystem.cpp" />
     <ClCompile Include="ShakeCameraTrigger.cpp" />
     <ClCompile Include="Ship.cpp" />
@@ -226,6 +227,7 @@ xcopy "$(ProjectDir)Resources\*.*" "$(TargetDir)" /y /d /s</Command>
     <ClCompile Include="Spider.cpp" />
     <ClCompile Include="SpiderPortal.cpp" />
     <ClCompile Include="Spike.cpp" />
+    <ClCompile Include="SpinningFire.cpp" />
     <ClCompile Include="SpreadParticleSystem.cpp" />
     <ClCompile Include="Sprite.cpp" />
     <ClCompile Include="StraightParticleSystem.cpp" />
@@ -299,6 +301,7 @@ xcopy "$(ProjectDir)Resources\*.*" "$(TargetDir)" /y /d /s</Command>
     <ClInclude Include="RedPad.h" />
     <ClInclude Include="Robot.h" />
     <ClInclude Include="RobotPortal.h" />
+    <ClInclude Include="RotateTrigger.h" />
     <ClInclude Include="RoundParticleSystem.h" />
     <ClInclude Include="ShakeCameraTrigger.h" />
     <ClInclude Include="Ship.h" />
@@ -308,6 +311,7 @@ xcopy "$(ProjectDir)Resources\*.*" "$(TargetDir)" /y /d /s</Command>
     <ClInclude Include="Spider.h" />
     <ClInclude Include="SpiderPortal.h" />
     <ClInclude Include="Spike.h" />
+    <ClInclude Include="SpinningFire.h" />
     <ClInclude Include="SpreadParticleSystem.h" />
     <ClInclude Include="Sprite.h" />
     <ClInclude Include="StraightParticleSystem.h" />

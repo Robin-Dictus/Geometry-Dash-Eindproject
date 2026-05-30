@@ -74,8 +74,8 @@ void SpeedTriggerManager::AddNewTrigger(std::stringstream& ss)
 
 		const Vector2f position
 		{
-			200 + gridX * Level::GetCellSize(),
-			100 + gridY * Level::GetCellSize()
+			Level::GetStartPosition().x + gridX * Level::GetCellSize(),
+			Level::GetStartPosition().y + gridY * Level::GetCellSize()
 		};
 
 		PlayerSpeedModifier* newSpeedTrigger{};

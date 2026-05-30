@@ -13,7 +13,8 @@ public:
 	Obstacle(float x, float y, const std::string& path, int id = 0);
 	virtual ~Obstacle();
 
-	void SetVertices(std::vector<Vector2f>& vertices);
+	virtual void UpdateVertices();
+	void SetVertices(std::vector<Vector2f>& vertices, bool updateWithPosition = false);
 	void SetTexture(Texture* texture);
 	void SetPosition(const Vector2f& position);
 
@@ -21,7 +22,7 @@ public:
 	Vector2f* GetPosition() const;
 	Texture* GetTexture() const;
 	std::vector<Vector2f> GetVertices() const;
-
+	
 	virtual Rectf GetRect() const;
 	int GetID() const;
 

@@ -70,12 +70,15 @@ int Obstacle::GetID() const
 
 #pragma region Setters
 
-void Obstacle::SetVertices(std::vector<Vector2f>& vertices)
+void Obstacle::SetVertices(std::vector<Vector2f>& vertices, bool updateWithPosition)
 {
-	for (Vector2f& vertex : vertices)
+	if (updateWithPosition)
 	{
-		vertex.x += m_Position->x;
-		vertex.y += m_Position->y;
+		for (Vector2f& vertex : vertices)
+		{
+			vertex.x += m_Position->x;
+			vertex.y += m_Position->y;
+		}
 	}
 
 	m_Vertices = vertices;
@@ -105,6 +108,14 @@ void Obstacle::Draw() const
 	};
 
 	m_pTexture->Draw(drawRect);
+}
+
+void Obstacle::UpdateVertices()
+{
+	for (Vector2f& vertex : m_Vertices)
+	{
+		vertex += *GetPosition();
+	}
 }
 
 void Obstacle::Update(float deltaTime)

@@ -9,6 +9,8 @@ MoveObjectTrigger::MoveObjectTrigger(float xPos, Player* pPlayer, Vector2f* posi
 	, m_TargetPosition{ targetPosition }
 	, m_Duration{ duration }
 {
+	m_OriginalPosition.x = m_pPosition->x;
+	m_OriginalPosition.y = m_pPosition->y;
 }
 
 MoveObjectTrigger::~MoveObjectTrigger()
@@ -33,4 +35,18 @@ void MoveObjectTrigger::ExecuteEffect()
 {
 	m_RefToTargetTweenX.StartLerp(m_pPosition->x, m_TargetPosition.x, true);
 	m_RefToTargetTweenY.StartLerp(m_pPosition->y, m_TargetPosition.y, true);
+}
+
+void MoveObjectTrigger::Reset()
+{
+	Trigger::Reset();
+
+	m_RefToTargetTweenX.completedTween = true;
+	m_RefToTargetTweenX.tweenProgress = 0.f;
+	
+	m_RefToTargetTweenY.completedTween = true;
+	m_RefToTargetTweenY.tweenProgress = 0.f;
+
+	m_pPosition->x = m_OriginalPosition.x;
+	m_pPosition->y = m_OriginalPosition.y;
 }

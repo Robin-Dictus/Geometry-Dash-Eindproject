@@ -9,8 +9,11 @@ class Player;
 class Background final
 {
 public:
-	Background(Player* pPlayer, Texture* pTexture);
+	explicit Background() = default;
+	explicit Background(Player* pPlayer, Texture* pTexture);
 	~Background();
+
+	Background& operator=(const Background& rhs) = delete;
 
 	void Draw() const;
 	void Update(float deltaTime);
@@ -32,11 +35,11 @@ private:
 	
 	static Tween m_ColorTween;
 	
-	const float m_MaxPositionX{ -1000.f };
-	const float m_TeleportPositionX{ 0 };
+	float m_MaxPositionX{ -1000.f };
+	const float m_TeleportPositionX{ 0.f };
 	const float m_SpeedScale{ 15.f };
 
-	const float m_Scale{ 1.f };
+	const float m_Scale{ 2.f };
 
 	float m_Speed{};
 	float m_Duration{};

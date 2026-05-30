@@ -99,6 +99,7 @@ bool Spider::HitAnyPlatform(Level* pLevel)
 	const Vector2f endPos{ startPos + Vector2f{ 0.f, m_RayDistance } * GetGravityScale() };
 
 	bool foundPlatform{ false };
+	bool hasToKillPlayer{ false };
 	
 	for (Platform* pPlatform : pLevel->GetPlatforms())
 	{
@@ -120,16 +121,17 @@ bool Spider::HitAnyPlatform(Level* pLevel)
 
 		if (utils::Raycast(vertices, startPos, endPos, hit))
 		{
+			
+			if (pPlatform->IsObstacle())
+			{
+				hasToKillPlayer = true;
+			}
+			
 			if (std::abs(hit.intersectPoint.y - startPos.y) < minHeight)
 			{
 				minHeight = hit.intersectPoint.y - startPos.y;
 				currentYPos = hit.intersectPoint.y;
-			}
-
-			if (pPlatform->IsObstacle())
-			{
-				pLevel->KillPlayer();
-				return false;
+				hasToKillPlayer = false;
 			}
 
 			foundPlatform = true;
@@ -139,6 +141,13 @@ bool Spider::HitAnyPlatform(Level* pLevel)
 	if (foundPlatform)
 	{
 		hit.intersectPoint.y = currentYPos;
+		return true;
+	}
+
+	if (hasToKillPlayer)
+	{
+		pLevel->KillPlayer();
+		return false;
 	}
 
 	return foundPlatform;

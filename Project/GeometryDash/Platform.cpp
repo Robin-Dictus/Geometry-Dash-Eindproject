@@ -111,6 +111,11 @@ void Platform::SetActive(bool active)
 
 Vector2f Platform::DetectPlayerCollision(Level* level)
 {
+    if (!m_IsActive)
+    {
+        return Vector2f{ 0.f, 0.f };
+    }
+
     Player* pPlayer{ level->GetPlayer() };
     
     float upCollisionY{};

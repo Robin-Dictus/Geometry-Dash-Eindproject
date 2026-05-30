@@ -16,7 +16,6 @@ Sprite*		FireBall::m_pSprite{ nullptr };
 FireBall::FireBall(const Vector2f& position, int id, float rotation)
 	: Obstacle(position, "", id)
 	, m_Rotation{ rotation }
-	, m_StartPos{ position }
 {
 	++m_NumInstances;
 
@@ -76,11 +75,6 @@ void FireBall::Update(float deltaTime)
 bool FireBall::IsColliding(Player* player) const
 {
 	return utils::IsOverlapping(GetRect(), Circlef{ player->GetShape().center, player->GetShape().radius * 0.75f });
-}
-
-void FireBall::Reset()
-{
-	SetPosition(m_StartPos);
 }
 
 Rectf FireBall::GetRect() const

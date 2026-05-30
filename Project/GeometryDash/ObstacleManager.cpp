@@ -2,6 +2,7 @@
 #include "ObstacleManager.h"
 #include "FireBall.h"
 #include "ElectricLine.h"
+#include "SpinningFire.h"
 
 #include <iostream>
 #include <fstream>
@@ -16,12 +17,20 @@ ObstacleManager::ObstacleManager(Level* pLevel)
 ObstacleManager::~ObstacleManager()
 {
 	delete m_pSpikeTexture;
+
+	delete m_pSpinTexture1;
+	delete m_pSpinTexture2;
+	delete m_pSpinTexture3;
 }
 
 void ObstacleManager::AddObstacles()
 {
 	m_pSpikeTexture = new Texture{ "Obstacles/spike.png" };
-
+	
+	m_pSpinTexture1 = new Texture{ "Obstacles/spinning fire 1.png" };
+	m_pSpinTexture2 = new Texture{ "Obstacles/spinning fire 2.png" };
+	m_pSpinTexture3 = new Texture{ "Obstacles/spinning fire 3.png" };
+	
 	std::ifstream levelFile{ "level.txt" };
 
 	if (levelFile.is_open())
@@ -49,6 +58,11 @@ void ObstacleManager::AddObstacles()
 				{
 					AddElectricLine(ss);
 				}
+
+				if (obstacleStr == "Spinning Fire")
+				{
+					AddSpinningFire(ss);
+				}
 			}
 		}
 		levelFile.close();
@@ -67,8 +81,10 @@ void ObstacleManager::AddSpike(std::stringstream& ss)
 
 	if (std::getline(ss, widthStr, ',') && std::getline(ss, heightStr, ',') && std::getline(ss, gridXStr, ',') && std::getline(ss, gridYStr, ',') && std::getline(ss, flippedStr))
 	{
-		float width{ std::stof(widthStr) };
-		float height{ std::stof(heightStr) };
+		const float scale{ Level::GetCellSize() / 50.f };
+
+		float width{ std::stof(widthStr) * scale };
+		float height{ std::stof(heightStr) * scale };
 
 		float gridX{ std::stof(gridXStr) };
 		float gridY{ std::stof(gridYStr) };
@@ -131,5 +147,45 @@ void ObstacleManager::AddFireball(std::stringstream& ss)
 		FireBall* newFireball{ new FireBall{ position, id, rotation } };
 
 		m_pLevel->AddObstacle(newFireball);
+	}
+}
+
+void ObstacleManager::AddSpinningFire(std::stringstream& ss)
+{
+	std::string gridXStr{};
+	std::string gridYStr{};
+
+	std::string idStr{};
+	std::string spinningTypeStr{};
+
+	if (std::getline(ss, gridXStr, ',') && std::getline(ss, gridYStr, ',') && std::getline(ss, idStr, ',') && std::getline(ss, spinningTypeStr))
+	{
+		float gridX{ std::stof(gridXStr) };
+		float gridY{ std::stof(gridYStr) };
+
+		int id{ std::stoi(idStr) };
+		int type{ std::stoi(spinningTypeStr) };
+
+		const Vector2f position{ m_StartPosX + gridX * m_TileSize, m_StartPosY + gridY * m_TileSize };
+
+		SpinningFire* newSpinningFire{ new SpinningFire{ position, id, m_SpinningFirePaths[type] } };
+
+		switch (type)
+		{
+		case 0:
+			newSpinningFire->SetTexture(m_pSpinTexture1);
+			break;
+
+		case 1:
+			newSpinningFire->SetTexture(m_pSpinTexture2);
+			break;
+
+		default:
+			newSpinningFire->SetTexture(m_pSpinTexture3);
+			break;
+
+		}
+		
+		m_pLevel->AddObstacle(newSpinningFire);
 	}
 }
