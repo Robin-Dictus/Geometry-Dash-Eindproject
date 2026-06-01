@@ -184,7 +184,7 @@ xcopy "$(ProjectDir)Resources\*.*" "$(TargetDir)" /y /d /s</Command>
     <ClCompile Include="GamemodePortal.cpp" />
     <ClCompile Include="GreenOrb.cpp" />
     <ClCompile Include="Grid.cpp" />
-    <ClCompile Include="HSV4f.cpp" />
+    <ClCompile Include="HSV3f.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="JumpOrb.cpp" />
     <ClCompile Include="Level.cpp" />
@@ -269,7 +269,7 @@ xcopy "$(ProjectDir)Resources\*.*" "$(TargetDir)" /y /d /s</Command>
     <ClInclude Include="GamemodePortal.h" />
     <ClInclude Include="GreenOrb.h" />
     <ClInclude Include="Grid.h" />
-    <ClInclude Include="HSV4f.h" />
+    <ClInclude Include="HSV3f.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="JumpOrb.h" />
     <ClInclude Include="Level.h" />

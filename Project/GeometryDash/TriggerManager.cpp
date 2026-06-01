@@ -297,7 +297,7 @@ void TriggerManager::LoadNewPulseTrigger(std::stringstream& ss)
 
 		const float positionX{ startX + (gridX + 0.5f) * cellSize };
 
-		const HSV4f pulseHsv{ hue, sat, val };
+		const HSV3f pulseHsv{ hue, sat, val };
 		const Color4f pulseColor{ hue, sat, val, 1.f };
 
 		if (isColor)
@@ -312,7 +312,7 @@ void TriggerManager::LoadNewPulseTrigger(std::stringstream& ss)
 	}
 }
 
-void TriggerManager::AddNewPulseTrigger(float xPosition, float fadeInTime, float holdTime, float fadeOutTime, const HSV4f& pulseHsv, bool addingHsv)
+void TriggerManager::AddNewPulseTrigger(float xPosition, float fadeInTime, float holdTime, float fadeOutTime, const HSV3f& pulseHsv, bool addingHsv)
 {
 	BgPulseColorTrigger* newTrigger{ new BgPulseColorTrigger{ xPosition, m_pLevel->GetPlayer(), m_pBackground, fadeInTime, holdTime, fadeOutTime, pulseHsv, addingHsv } };
 
@@ -370,7 +370,7 @@ void TriggerManager::LoadNewFgPulseTrigger(std::stringstream& ss)
 
 		const float positionX{ startX + (gridX + 0.5f) * cellSize };
 
-		const HSV4f pulseHsv{ hue, sat, val };
+		const HSV3f pulseHsv{ hue, sat, val };
 		const Color4f pulseColor{ hue, sat, val, 1.f };
 
 		if (isColor)
@@ -385,7 +385,7 @@ void TriggerManager::LoadNewFgPulseTrigger(std::stringstream& ss)
 	}
 }
 
-void TriggerManager::AddNewFgPulseTrigger(float xPosition, float fadeInTime, float holdTime, float fadeOutTime, const HSV4f& pulseHsv, bool addingHsv, int id)
+void TriggerManager::AddNewFgPulseTrigger(float xPosition, float fadeInTime, float holdTime, float fadeOutTime, const HSV3f& pulseHsv, bool addingHsv, int id)
 {
 	FgPulseColorTrigger* newTrigger{ new FgPulseColorTrigger{ xPosition, m_pLevel->GetPlayer(), GetForegroundFromId(id), fadeInTime, holdTime, fadeOutTime, pulseHsv, addingHsv } };
 

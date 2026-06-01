@@ -8,7 +8,13 @@ class Texture;
 class WavePlatform final
 {
 public:
-	WavePlatform(const Vector2f& position, const std::vector<std::vector<Vector2f>>& vertices, Texture* pTexture, ForegroundColor* color);
+	explicit WavePlatform(const Vector2f& position, const std::vector<std::vector<Vector2f>>& vertices, Texture* pTexture, ForegroundColor* color);
+	explicit WavePlatform(const WavePlatform&) = default;
+	explicit WavePlatform(WavePlatform&&) = default;
+
+	WavePlatform& operator=(const WavePlatform&) = delete;
+	WavePlatform& operator=(WavePlatform&&) = delete;
+
 	~WavePlatform();
 
 	void Draw() const;

@@ -8,7 +8,6 @@ class Texture;
 class ForegroundColor final
 {
 public:
-	explicit ForegroundColor() = default;
 	explicit ForegroundColor(const Color4f& color, int id);
 	
 	Color4f GetBaseColor();

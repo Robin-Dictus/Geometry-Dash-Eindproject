@@ -188,6 +188,13 @@ void Tween::StartLerp(const Color4f& startColor, const Color4f& endColor, bool r
     this->endColor = endColor;
 }
 
+float Tween::EaseShake(float t)
+{
+	float amplitude = 1.0f - t;              // fade out
+	float frequency = 10.0f;                 // higher = faster shake
+	return sinf(t * frequency) * amplitude;  // shaking curve
+}
+
 void Tween::StartLerp(float startFloat, float endFloat, bool resetCompletedTween)
 {
 	if (resetCompletedTween)

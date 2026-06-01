@@ -9,8 +9,8 @@ class Texture;
 class Obstacle
 {
 public:
-	Obstacle(const Vector2f& position, const std::string& path, int id = 0);
-	Obstacle(float x, float y, const std::string& path, int id = 0);
+	explicit Obstacle(const Vector2f& position, const std::string& path, int id = 0);
+	explicit Obstacle(float x, float y, const std::string& path, int id = 0);
 	virtual ~Obstacle();
 
 	virtual void UpdateVertices();

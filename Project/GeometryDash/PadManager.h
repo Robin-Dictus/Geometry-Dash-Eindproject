@@ -7,8 +7,21 @@
 class Texture;
 class Level;
 
-struct PadData
+class PadManager final
 {
+public:
+	explicit PadManager(Level* pLevel);
+	explicit PadManager(const PadManager&) = delete;
+	explicit PadManager(PadManager&&) = delete;
+
+	PadManager& operator=(const PadManager&) = delete;
+	PadManager& operator=(PadManager&&) = delete;
+
+	~PadManager();
+
+	void Initialize();
+
+private:
 	enum class Type
 	{
 		Yellow,
@@ -17,21 +30,6 @@ struct PadData
 		Red
 	};
 
-	float gridX;
-	float gridY;
-
-	Type type;
-};
-
-class PadManager
-{
-public:
-	PadManager(Level* pLevel);
-	~PadManager();
-
-	void Initialize();
-
-private:
 	Level* m_pLevel;
 
 	Texture* m_pYellowPadText;
@@ -43,5 +41,5 @@ private:
 	void DeleteTextures();
 
 	void AddPads();
-	void AddPad(float gridX, float gridY, PadData::Type type, bool flipped);
+	void AddPad(float gridX, float gridY, Type type, bool flipped);
 };

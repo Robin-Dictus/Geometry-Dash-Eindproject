@@ -21,10 +21,6 @@ BlueOrb::BlueOrb(const Vector2f& position, Texture* texture, Level* level)
 	GetParticleSystem().SetColor(cyan);
 }
 
-BlueOrb::~BlueOrb()
-{
-}
-
 void BlueOrb::ExecuteEffect()
 {
 	m_pPlayer->SetGravityFlipped(!m_pPlayer->IsGravityFlipped());

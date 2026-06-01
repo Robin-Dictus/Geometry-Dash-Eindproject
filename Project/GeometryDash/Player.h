@@ -33,8 +33,15 @@ public:
 		Spider,
 	};
 	
-	Player(const Vector2f& position);
-	Player(float x, float y);
+	explicit Player() = default;
+	explicit Player(const Vector2f& position);
+	explicit Player(float x, float y);
+	explicit Player(const Player&) = delete;
+	explicit Player(Player&&) = delete;
+
+	Player& operator=(const Player&) = default;
+	Player& operator=(Player&&) = delete;
+
 	~Player();
 
 	bool IsColliding(Rectf* rect) const;
@@ -86,7 +93,7 @@ public:
 	void Reset();
 
 private:
-	Mode m_Mode{ Mode::Wave };
+	Mode m_Mode{ Mode::Cube };
 	SpeedState m_SpeedState{ SpeedState::Normal };
 
 	Vector2f m_Position{};

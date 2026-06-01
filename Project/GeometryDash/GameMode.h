@@ -9,15 +9,19 @@ class Input;
 class GameMode
 {
 public:
-	explicit GameMode();
+	explicit GameMode(Input* pInput);
+	explicit GameMode(const GameMode&) = default;
+	explicit GameMode(GameMode&&) = delete;
+
+	GameMode& operator=(const GameMode&) = default;
+	GameMode& operator=(GameMode&&) = delete;
+
 	virtual ~GameMode();
 
-	GameMode& operator=(GameMode& other);
-
-	virtual void Update(float deltaTime, Input* pInput);
+	virtual void Update(float deltaTime);
 	virtual void Draw() const;
 
-	virtual void HandleInput(Input* pInput, float deltaTime = 0.f);
+	virtual void HandleInput(float deltaTime = 0.f);
 	virtual void ExecuteBehaviour(float deltaTime = 0.f) = 0;
 
 	bool IsGravityFlipped() const;

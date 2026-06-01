@@ -50,7 +50,7 @@ enum class Ease
 	Shake
 };
 
-struct Tween
+struct Tween final
 {
 	Color4f startColor{};
 	Color4f endColor{};
@@ -75,14 +75,8 @@ struct Tween
 	void StartLerp(const Color4f& startColor, const Color4f& endColor, bool resetCompletedTween = false);
 	void StartLerp(float startFloat, float endFloat, bool resetCompletedTween = false);
 
-	float EaseShake(float t)
-	{
-		// t = [0..1]
-		float amplitude = 1.0f - t;              // fade out
-		float frequency = 10.0f;                 // higher = faster shake
-		return sinf(t * frequency) * amplitude;  // shaking curve
-	}
-
+	float EaseShake(float t);
+	
 	Vector2f Shake(Vector2f& original, float amplitude, float duration, float deltaTime);
 	float ShakeRotation(float original, float amplitude, float duration);
 

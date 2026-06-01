@@ -7,10 +7,16 @@ class Sprite;
 class Robot final : public GameMode
 {
 public:
-	Robot();
+	explicit Robot(Input* pInput);
+	explicit Robot(const Robot&) = delete;
+	explicit Robot(Robot&&) = delete;
+
+	Robot& operator=(const Robot&) = delete;
+	Robot& operator=(Robot&&) = delete;
+
 	~Robot();
 
-	void Update(float deltaTime, Input* pInput) override;
+	void Update(float deltaTime) override;
 	void Draw() const override;
 
 	void ExecuteBehaviour(float deltaTime = 0.f) override;

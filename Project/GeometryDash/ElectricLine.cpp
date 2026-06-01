@@ -2,7 +2,7 @@
 #include "ElectricLine.h"
 #include "Player.h"
 #include "Level.h"
-#include "HSV4f.h"
+#include "HSV3f.h"
 
 ElectricLine::ElectricLine(const Vector2f& firstPosition, const Vector2f& secondPosition)
 	: Obstacle(firstPosition, "", -1)
@@ -29,8 +29,8 @@ void ElectricLine::Draw() const
 		Color4f drawColor{ Color4f{ 1.f, 0.66f, 0.f, 1.f } };
 		Color4f drawColorGlow{ drawColor };
 
-		HSV4f drawColorHsv{ HSV4f::ColorToHsv(drawColor) };
-		HSV4f drawColorHsvGlow{ HSV4f::ColorToHsv(drawColor) };
+		HSV3f drawColorHsv{ HSV3f::ColorToHsv(drawColor) };
+		HSV3f drawColorHsvGlow{ HSV3f::ColorToHsv(drawColor) };
 
 		drawColorHsvGlow.saturation *= 2.f;
 		drawColorHsvGlow.value *= 0.8f;
@@ -105,7 +105,12 @@ void ElectricLine::GenerateNewVertices()
 
 	for (int iterator{ 1 }; iterator < amountSteps; ++iterator)
 	{
-		Vector2f newPoint{ m_FirstPointPos + lineDirection / amountSteps * iterator };
+		Vector2f newPoint
+		{
+			m_FirstPointPos + lineDirection 
+			/ static_cast<float>(amountSteps) 
+			* static_cast<float>(iterator) 
+		};
 		
 		const int minDirectionDifference{ 3 };
 		const int maxDirectionDifference{ 16 };
@@ -114,12 +119,12 @@ void ElectricLine::GenerateNewVertices()
 
 		if (m_FirstPointIsUpward)
 		{
-			newPoint += firstPointUp * (iterator % 2 == 0 ? -randomDirection : randomDirection);
+			newPoint += firstPointUp * static_cast<float>((iterator % 2 == 0 ? -randomDirection : randomDirection));
 		}
 
 		else
 		{
-			newPoint -= firstPointUp * (iterator % 2 == 0 ? -randomDirection : randomDirection);
+			newPoint -= firstPointUp * static_cast<float>((iterator % 2 == 0 ? -randomDirection : randomDirection));
 		}
 
 		m_Vertices.push_back(newPoint);

@@ -2,10 +2,10 @@
 #include "Texture.h"
 #include "Vector2f.h"
 
-class Sprite
+class Sprite final
 {
 public:
-	Sprite(const std::string& path, int cols, int frames, float fps, bool isLooping = true);
+	explicit Sprite(const std::string& path, int cols, int frames, float fps, bool isLooping = true);
 	~Sprite();
 
 	void Draw(const Vector2f& position, float scale = 1.f, bool isFlipped = false) const;

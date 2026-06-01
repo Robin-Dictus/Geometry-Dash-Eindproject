@@ -4,6 +4,6 @@
 class NormalSpeedModifier final : public PlayerSpeedModifier
 {
 public:
-	NormalSpeedModifier(const Vector2f& position, Player* pPlayer, Texture* pTexture);
-	NormalSpeedModifier(const Vector2f& position, Player* pPlayer, Texture* pTexture, float rotation);
+	explicit NormalSpeedModifier(const Vector2f& position, Player* pPlayer, Texture* pTexture);
+	explicit NormalSpeedModifier(const Vector2f& position, Player* pPlayer, Texture* pTexture, float rotation);
 };

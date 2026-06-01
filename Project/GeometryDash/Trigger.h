@@ -6,13 +6,11 @@ class Trigger
 {
 public:
 	explicit Trigger(float xPosition, Player* pPlayer);
-	virtual ~Trigger() = default;
-
+	
 	virtual void Update(float deltaTime = 0.f);
-	void Draw() const; // debugging only yk
+	void Draw() const;
 
 	virtual void Reset();
-
 
 protected:
 	virtual void ExecuteEffect() = 0;

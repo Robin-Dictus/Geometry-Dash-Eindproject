@@ -7,13 +7,19 @@ class Level;
 class Player;
 class ForegroundColor;
 
-class Platform
+class Platform final
 {
 public:
-	Platform(Grid* grid);
-	Platform(Grid* grid, const Vector2f& position);
-	Platform(int columns, int rows, const Vector2f& position);
-	Platform(int columns, int rows, const Vector2f& position, Texture* tiles, bool isObstacle, ForegroundColor* color, int id = 0);
+	explicit Platform(Grid* grid);
+	explicit Platform(Grid* grid, const Vector2f& position);
+	explicit Platform(int columns, int rows, const Vector2f& position);
+	explicit Platform(int columns, int rows, const Vector2f& position, Texture* tiles, bool isObstacle, ForegroundColor* color, int id = 0);
+	explicit Platform(const Platform&) = default;
+	explicit Platform(Platform&&) = default;
+	
+	Platform& operator=(const Platform&) = delete;
+	Platform& operator=(Platform&&) = delete;
+	
 	~Platform();
 
 	Grid* GetGrid() const;

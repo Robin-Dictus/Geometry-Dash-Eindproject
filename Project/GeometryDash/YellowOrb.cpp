@@ -12,7 +12,3 @@ YellowOrb::YellowOrb(const Vector2f& position, Texture* texture, Level* pLevel)
 
 	SetTargetHeight(m_TargetHeight, 1.7f, 2.f);
 }
-
-YellowOrb::~YellowOrb()
-{
-}

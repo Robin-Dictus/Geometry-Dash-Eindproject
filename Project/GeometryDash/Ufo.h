@@ -4,9 +4,9 @@
 class Ufo final : public GameMode
 {
 public:
-	Ufo();
+	explicit Ufo(Input* pInput);
 
-	void Update(float deltaTime, Input* pInput) override;
+	void Update(float deltaTime) override;
 	void ExecuteBehaviour(float deltaTime = 0.f) override;
 
 private:
@@ -16,5 +16,5 @@ private:
 	float m_JumpPower{};
 
 	void HandleRotation(float deltaTime) override;
-	void HandleInput(Input* pInput, float deltaTime = 0.f) override;
+	void HandleInput(float deltaTime = 0.f) override;
 };

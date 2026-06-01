@@ -1,5 +1,5 @@
 #pragma once
-#include "HSV4f.h"
+#include "HSV3f.h"
 #include "Level.h"
 
 class Level;
@@ -10,7 +10,7 @@ class ForegroundColor;
 class TriggerManager final
 {
 public:
-	TriggerManager(Level* pLevel, Background* pBackground, Camera* pCamera);
+	explicit TriggerManager(Level* pLevel, Background* pBackground, Camera* pCamera);
 
 private:
 	Level* m_pLevel{};
@@ -26,11 +26,11 @@ private:
 	void AddNewFgTrigger(float xPosition, float duration, const Color4f& transColor, int id);
 
 	void LoadNewPulseTrigger(std::stringstream& ss);
-	void AddNewPulseTrigger(float xPosition, float fadeInTime, float holdTime, float fadeOutTime, const HSV4f& pulseHsv, bool addingHsv);
+	void AddNewPulseTrigger(float xPosition, float fadeInTime, float holdTime, float fadeOutTime, const HSV3f& pulseHsv, bool addingHsv);
 	void AddNewPulseTrigger(float xPosition, float fadeInTime, float holdTime, float fadeOutTime, const Color4f& pulseColor);
 
 	void LoadNewFgPulseTrigger(std::stringstream& ss);
-	void AddNewFgPulseTrigger(float xPosition, float fadeInTime, float holdTime, float fadeOutTime, const HSV4f& pulseHsv, bool addingHsv, int id);
+	void AddNewFgPulseTrigger(float xPosition, float fadeInTime, float holdTime, float fadeOutTime, const HSV3f& pulseHsv, bool addingHsv, int id);
 	void AddNewFgPulseTrigger(float xPosition, float fadeInTime, float holdTime, float fadeOutTime, const Color4f& pulseColor, int id);
 
 	void LoadNewMoveTrigger(std::stringstream& ss);

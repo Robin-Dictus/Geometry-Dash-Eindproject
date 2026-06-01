@@ -22,23 +22,23 @@ Player::Player(const Vector2f& position)
 
 	m_pInput = new Input{};
 
-	m_pCubeMode = new Cube{};
+	m_pCubeMode = new Cube{ m_pInput };
 	m_pCubeMode->SetTexture(m_pCubeTexture);
 	m_pCubeMode->SetPosition(position);
 	
-	m_pShipMode = new Ship{};
+	m_pShipMode = new Ship{ m_pInput };
 	m_pShipMode->SetTexture(m_pShipTexture);
 	m_pShipMode->SetPosition(position);
 	
-	m_pRobotMode = new Robot{};
+	m_pRobotMode = new Robot{ m_pInput };
 	m_pRobotMode->SetTexture(m_pCubeTexture);
 	m_pRobotMode->SetPosition(position);
 	
-	m_pWaveMode = new Wave{};
+	m_pWaveMode = new Wave{ m_pInput };
 	m_pWaveMode->SetTexture(m_pWaveTexture);
 	m_pWaveMode->SetPosition(position);
 	
-	m_pUfoMode = new Ufo{};
+	m_pUfoMode = new Ufo{ m_pInput };
 	m_pUfoMode->SetTexture(m_pUfoTexture);
 	m_pUfoMode->SetPosition(position);
 
@@ -71,7 +71,7 @@ Player::~Player()
 void Player::InitSpider()
 {
 	m_pSpiderTexture = new Texture{ "spider.png" };
-	m_pSpiderMode = new Spider{ m_pLevel };
+	m_pSpiderMode = new Spider{ m_pLevel, m_pInput };
 	m_pSpiderMode->SetTexture(m_pSpiderTexture);
 	m_Modes.push_back(m_pSpiderMode);
 }
@@ -375,7 +375,7 @@ void Player::HandleGameModeState(float deltaTime)
 	SetPosition(GetCurrentGameMode()->GetPosition());
 
 	GetCurrentGameMode()->SetVelocity(GetSpeed(), GetCurrentGameMode()->GetVelocity().y);
-	GetCurrentGameMode()->Update(deltaTime, m_pInput);
+	GetCurrentGameMode()->Update(deltaTime);
 }
 
 void Player::HandleDeathState(float deltaTime)

@@ -6,8 +6,7 @@ class Sprite;
 class DashOrbGrav final : public DashOrb
 {
 public:
-	DashOrbGrav(const Vector2f& position, Texture* texture, Level* pLevel, Sprite* animation);
+	explicit DashOrbGrav(const Vector2f& position, Texture* texture, Level* pLevel, Sprite* animation);
 	
 	void Update(float deltaTime = 0.f) override;
-
 };

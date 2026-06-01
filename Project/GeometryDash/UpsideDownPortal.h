@@ -1,15 +1,10 @@
 #pragma once
 #include "Portal.h"
 
-class UpsideDownPortal : public Portal
+class UpsideDownPortal final : public Portal
 {
 public:
-	UpsideDownPortal(const Vector2f& position, Player* pPlayer, Texture* pTexture, float rotation);
-	~UpsideDownPortal();
-
+	explicit UpsideDownPortal(const Vector2f& position, Player* pPlayer, Texture* pTexture, float rotation);
+	
 	void ExecuteEffect() override;
-
-private:
-	static int m_NUMINSTANCES;
 };
-

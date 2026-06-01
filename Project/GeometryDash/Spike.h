@@ -1,10 +1,10 @@
 #pragma once
 #include "Obstacle.h"
 
-class Spike : public Obstacle
+class Spike final : public Obstacle
 {
 public:
-	Spike(const Vector2f& position, float width = 50.f, float height = 50.f, bool flipped = false);
+	explicit Spike(const Vector2f& position, float width = 50.f, float height = 50.f, bool flipped = false);
 
 	void Update(float deltaTime) override;
 	void Draw() const override;

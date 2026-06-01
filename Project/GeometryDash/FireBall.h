@@ -3,11 +3,17 @@
 
 class Sprite;
 
-class FireBall : public Obstacle
+class FireBall final : public Obstacle
 {
 public:
-	FireBall(const Vector2f& position, int id, float rotation);
-	FireBall(float x, float y, int id, float rotation);
+	explicit FireBall(const Vector2f& position, int id, float rotation);
+	explicit FireBall(float x, float y, int id, float rotation);
+	explicit FireBall(const FireBall&) = default;
+	explicit FireBall(FireBall&&) = default;
+
+	FireBall& operator=(const FireBall&) = delete;
+	FireBall& operator=(FireBall&&) = delete;
+
 	~FireBall() override;
 
 	virtual void Draw() const override;

@@ -9,7 +9,14 @@ class Texture;
 class Portal
 {
 public:
-	Portal(const Vector2f& position, Player* pPlayer, Texture* pTexture, float rotation);
+	explicit Portal() = default;
+	explicit Portal(const Vector2f& position, Player* pPlayer, Texture* pTexture, float rotation);
+	explicit Portal(const Portal&) = default;
+	explicit Portal(Portal&&) = default;
+
+	Portal& operator=(const Portal&) = default;
+	Portal& operator=(Portal&&) = default;
+
 	virtual ~Portal() = default;
 
 	virtual void Update(float deltaTime);

@@ -4,7 +4,7 @@
 #include "Level.h"
 #include <iostream>
 
-FgPulseColorTrigger::FgPulseColorTrigger(float xPos, Player* pPlayer, ForegroundColor* pForeground, float fadeInTime, float holdTime, float fadeOutTime, const HSV4f& pulseHsv, bool addsHsv)
+FgPulseColorTrigger::FgPulseColorTrigger(float xPos, Player* pPlayer, ForegroundColor* pForeground, float fadeInTime, float holdTime, float fadeOutTime, const HSV3f& pulseHsv, bool addsHsv)
 	: Trigger(xPos, pPlayer)
 	, m_pForeground{ pForeground }
 	, m_FadeInTime{ fadeInTime }
@@ -57,9 +57,9 @@ void FgPulseColorTrigger::ExecuteEffect()
 	m_OriginalColor = m_pForeground->GetBaseColor();
 	m_Color = m_OriginalColor;
 
-	if (m_PulseHsv != HSV4f::ZeroHSV())
+	if (m_PulseHsv != HSV3f::ZeroHSV())
 	{
-		HSV4f newHsv{};
+		HSV3f newHsv{};
 
 		if (m_AddsHsv)
 		{

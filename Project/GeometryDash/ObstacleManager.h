@@ -3,16 +3,16 @@
 #include "Level.h"
 #include "Texture.h"
 
-struct SpikeData
-{
-	float gridX;
-	float gridY;
-};
-
-class ObstacleManager
+class ObstacleManager final
 {
 public:
 	explicit ObstacleManager(Level* pLevel);
+	explicit ObstacleManager(const ObstacleManager&) = default;
+	explicit ObstacleManager(ObstacleManager&&) = default;
+
+	ObstacleManager& operator=(const ObstacleManager&) = delete;
+	ObstacleManager& operator=(ObstacleManager&&) = delete;
+
 	~ObstacleManager();
 
 private:

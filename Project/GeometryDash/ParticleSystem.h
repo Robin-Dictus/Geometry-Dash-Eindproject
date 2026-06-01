@@ -7,6 +7,12 @@ class ParticleSystem
 public:
 	explicit ParticleSystem() = default;
 	explicit ParticleSystem(const Vector2f& direction, const Vector2f& startPos, const Color4f& color, float duration, float length, float frequency);
+	explicit ParticleSystem(const ParticleSystem&) = default;
+	explicit ParticleSystem(ParticleSystem&&) = default;
+	
+	ParticleSystem& operator=(const ParticleSystem&) = default;
+	ParticleSystem& operator=(ParticleSystem&&) = default;
+	
 	virtual ~ParticleSystem();
 
 	virtual void Draw() const;

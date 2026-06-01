@@ -34,10 +34,16 @@ struct PortalData
 	float rotationSecond;
 };
 
-class PortalManager
+class PortalManager final
 {
 public:
-	PortalManager(Level* pLevel);
+	explicit PortalManager(Level* pLevel);
+	explicit PortalManager(const PortalManager&) = default;
+	explicit PortalManager(PortalManager&&) = default;
+
+	PortalManager& operator=(const PortalManager&) = delete;
+	PortalManager& operator=(PortalManager&&) = delete;
+
 	~PortalManager();
 
 private:

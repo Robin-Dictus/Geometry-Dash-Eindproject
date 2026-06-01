@@ -1,11 +1,11 @@
 #pragma once
 #include "Trigger.h"
 #include "Tween.h"
-#include "HSV4f.h"
+#include "HSV3f.h"
 
 class ForegroundColor;
 
-class FgPulseColorTrigger : public Trigger
+class FgPulseColorTrigger final : public Trigger
 {
 public:
 	enum class State
@@ -16,7 +16,7 @@ public:
 		disabled
 	};
 
-	explicit FgPulseColorTrigger(float xPos, Player* pPlayer, ForegroundColor* pForeground, float fadeInTime, float holdTime, float fadeOutTime, const HSV4f& pulseHsv, bool addsHsv = false);
+	explicit FgPulseColorTrigger(float xPos, Player* pPlayer, ForegroundColor* pForeground, float fadeInTime, float holdTime, float fadeOutTime, const HSV3f& pulseHsv, bool addsHsv = false);
 	explicit FgPulseColorTrigger(float xPos, Player* pPlayer, ForegroundColor* pForeground, float fadeInTime, float holdTime, float fadeOutTime, const Color4f& pulseColor, bool addsHsv = false);
 	
 	virtual void Update(float deltaTime) override;
@@ -26,7 +26,7 @@ public:
 private:
 	Color4f m_OriginalColor{};
 	Color4f m_Color{};
-	HSV4f m_PulseHsv{};
+	HSV3f m_PulseHsv{};
 	Color4f m_PulseColor{};
 
 	State m_State{ State::disabled };

@@ -4,13 +4,7 @@
 class MiniPortal final : public Portal
 {
 public:
-	MiniPortal(const Vector2f& position, Player* pPlayer, Texture* pTexture, float rotation);
-	~MiniPortal();
-
-	MiniPortal& operator=(MiniPortal& other);
-
+	explicit MiniPortal(const Vector2f& position, Player* pPlayer, Texture* pTexture, float rotation);
+	
 	void ExecuteEffect() override;
-
-private:
-	static int m_NUMINSTANCES;
 };

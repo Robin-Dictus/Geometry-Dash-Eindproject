@@ -2,11 +2,11 @@
 #include "Pad.h"
 #include "Vector2f.h"
 
-class BluePad : public Pad
+class BluePad final : public Pad
 {
 public:
-	BluePad(const Vector2f& position, Level* level, Texture* texture);
-	BluePad(float x, float y, Level* level, Texture* texture);
+	explicit BluePad(const Vector2f& position, Level* level, Texture* texture);
+	explicit BluePad(float x, float y, Level* level, Texture* texture);
 	
 	void ExecuteEffect() override;
 

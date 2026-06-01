@@ -7,7 +7,7 @@ class Texture;
 class JumpOrb : public Orb
 {
 public:
-	JumpOrb(const Vector2f& position, Level* pLevel, Texture* pTexture);
+	explicit JumpOrb(const Vector2f& position, Level* pLevel, Texture* pTexture);
 
 	virtual void ExecuteEffect() override;
 

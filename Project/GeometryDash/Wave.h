@@ -3,12 +3,12 @@
 #include "Trail.h"
 #include <vector>
 
-class Wave : public GameMode
+class Wave final : public GameMode
 {
 public:
-	Wave();
+	explicit Wave(Input* pInput);
 
-	void Update(float deltaTime, Input* pInput) override;
+	void Update(float deltaTime) override;
 	void Draw() const override;
 
 	void ExecuteBehaviour(float deltaTime = 0.f) override;

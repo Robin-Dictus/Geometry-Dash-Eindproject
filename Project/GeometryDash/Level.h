@@ -18,9 +18,16 @@ class ForegroundColor;
 class Level final
 {
 public:
-	Level(Player* player);
+	explicit Level() = delete;
+	explicit Level(Player* player);
+	explicit Level(const Level&) = delete;
+	explicit Level(Level&&) = delete;
+
+	Level& operator=(const Level&) = delete;
+	Level& operator=(Level&&) = delete;
+
 	~Level();
-	
+
 	Vector2f GetPlayerStartPos() const;
 
 	void AddObstacle(Obstacle* obstacle);

@@ -72,7 +72,7 @@ void PadManager::AddPads()
 						float gridX{ std::stof(gridXStr) };
 						float gridY{ std::stof(gridYStr) };
 
-						PadData::Type type{ static_cast<PadData::Type>(std::stoi(typeStr)) };
+						Type type{ static_cast<Type>(std::stoi(typeStr)) };
 
 						bool flipped{ flippedStr == "True" };
 
@@ -85,7 +85,7 @@ void PadManager::AddPads()
 	}
 }
 
-void PadManager::AddPad(float gridX, float gridY, PadData::Type type, bool flipped)
+void PadManager::AddPad(float gridX, float gridY, Type type, bool flipped)
 {
 	const float cellSize{ Level::GetCellSize() };
 	const float startX{ Level::GetStartPosition().x };
@@ -109,18 +109,18 @@ void PadManager::AddPad(float gridX, float gridY, PadData::Type type, bool flipp
 
 	switch (type)
 	{
-	case PadData::Type::Yellow:
+	case Type::Yellow:
 		newPad = new YellowPad{ position, m_pLevel, m_pYellowPadText };
 		break;
 
-	case PadData::Type::Purple:
+	case Type::Purple:
 		newPad = new PurplePad{ position, m_pLevel, m_pPurplePadText };
 		break;
 
-	case PadData::Type::Blue:
+	case Type::Blue:
 		newPad = new BluePad{ position, m_pLevel, m_pBluePadText };
 		break;
-	case PadData::Type::Red:
+	case Type::Red:
 		newPad = new RedPad{ position, m_pLevel, m_pRedPadText };
 		break;
 	}

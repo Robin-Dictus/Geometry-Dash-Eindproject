@@ -7,10 +7,7 @@ class Player;
 class FinishTrigger final : public Trigger
 {
 public:
-	explicit FinishTrigger() = default;
 	explicit FinishTrigger(float xPos, Player* pPlayer);
-
-	FinishTrigger& operator=(const FinishTrigger& rhs) = delete;
 
 	void Update(float deltaTime) override;
 

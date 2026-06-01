@@ -5,16 +5,16 @@
 #include "Input.h"
 #include <iostream>
 
-Ship::Ship()
-    : GameMode()
+Ship::Ship(Input* pInput)
+    : GameMode(pInput)
 {
     UpdateParticleSystem();
 	SetGravityStrength(GameMode::GetGravityStrength() / 2);
 }
 
-void Ship::Update(float deltaTime, Input* pInput)
+void Ship::Update(float deltaTime)
 {
-    GameMode::Update(deltaTime, pInput);
+    GameMode::Update(deltaTime);
 
     m_ParticleSystem.Update(deltaTime);
 

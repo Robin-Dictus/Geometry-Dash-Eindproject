@@ -8,6 +8,12 @@ class RotateTrigger final : public Trigger
 {
 public:
 	explicit RotateTrigger(float xPos, Player* pPlayer, Vector2f* rotationRef, float targetRotation, float duration);
+	explicit RotateTrigger(const RotateTrigger&) = default;
+	explicit RotateTrigger(RotateTrigger&&) = default;
+
+	RotateTrigger& operator=(const RotateTrigger&) = default;
+	RotateTrigger& operator=(RotateTrigger&&) = default;
+
 	~RotateTrigger();
 
 	void Update(float deltaTime) override;

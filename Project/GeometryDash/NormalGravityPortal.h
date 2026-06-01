@@ -1,14 +1,10 @@
 #pragma once
 #include "Portal.h"
 
-class NormalGravityPortal : public Portal
+class NormalGravityPortal final : public Portal
 {
 public:
-	NormalGravityPortal(const Vector2f& position, Player* pPlayer, Texture* pTexture, float rotation);
-	~NormalGravityPortal();
-
+	explicit NormalGravityPortal(const Vector2f& position, Player* pPlayer, Texture* pTexture, float rotation);
+	
 	void ExecuteEffect() override;
-
-private:
-	static int m_NUMINSTANCES;
 };

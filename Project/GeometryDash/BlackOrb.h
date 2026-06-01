@@ -3,10 +3,16 @@
 
 class Texture;
 
-class BlackOrb : public Orb
+class BlackOrb final : public Orb
 {
 public:
-	BlackOrb(const Vector2f& position, Texture* sprite, Level* level);
+	explicit BlackOrb(const Vector2f& position, Texture* sprite, Level* level);
+	explicit BlackOrb(const BlackOrb&) = default;
+	explicit BlackOrb(BlackOrb&&) = default;
+
+	BlackOrb& operator=(const BlackOrb&) = delete;
+	BlackOrb& operator=(BlackOrb&&) = delete;
+
 	~BlackOrb();
 
 	void ExecuteEffect() override;

@@ -7,7 +7,13 @@ class Texture;
 class SpeedTriggerManager final
 {
 public:
-	SpeedTriggerManager(Level* pLevel);
+	explicit SpeedTriggerManager(Level* pLevel);
+	explicit SpeedTriggerManager(const SpeedTriggerManager&) = delete;
+	explicit SpeedTriggerManager(SpeedTriggerManager&&) = delete;
+
+	SpeedTriggerManager& operator=(const SpeedTriggerManager&) = delete;
+	SpeedTriggerManager& operator=(SpeedTriggerManager&&) = delete;
+
 	~SpeedTriggerManager();
 
 private:

@@ -7,9 +7,9 @@ class Texture;
 class Grid final
 {
 public:
-	Grid(int columns, int rows);
-	Grid(int columns, int rows, Texture* tiles);
-	Grid(int columns, int rows, Texture* tiles, Texture* sides);
+	explicit Grid(int columns, int rows);
+	explicit Grid(int columns, int rows, Texture* tiles);
+	explicit Grid(int columns, int rows, Texture* tiles, Texture* sides);
 	
 	int GetAmountColumns() const;
 	int GetAmountRows() const;

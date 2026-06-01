@@ -7,10 +7,9 @@ class Texture;
 class PlayerSpeedModifier
 {
 public:
-	PlayerSpeedModifier(const Vector2f& position, Player* pPlayer, Player::SpeedState speed, Texture* pTexture);
-	PlayerSpeedModifier(const Vector2f& position, Player* pPlayer, Player::SpeedState speed, Texture* pTexture, float rotation);
-	virtual ~PlayerSpeedModifier() = default;
-
+	explicit PlayerSpeedModifier(const Vector2f& position, Player* pPlayer, Player::SpeedState speed, Texture* pTexture);
+	explicit PlayerSpeedModifier(const Vector2f& position, Player* pPlayer, Player::SpeedState speed, Texture* pTexture, float rotation);
+	
 	void Draw() const;
 	void Update();
 

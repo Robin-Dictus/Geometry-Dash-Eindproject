@@ -3,7 +3,7 @@
 
 class Background;
 
-class BackgroundColorTrigger : public Trigger
+class BackgroundColorTrigger final : public Trigger
 {
 public:
 	explicit BackgroundColorTrigger(float xPosition, Player* pPlayer, Background* pBackground, float duration, const Color4f& targetColor);

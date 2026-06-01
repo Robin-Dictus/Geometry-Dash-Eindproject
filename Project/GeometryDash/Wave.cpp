@@ -5,14 +5,15 @@
 #include "utils.h"
 #include <iostream>
 
-Wave::Wave()
+Wave::Wave(Input* pInput)
+    : GameMode(pInput)
 {
 	SetRadius(Level::GetCellSize() * 0.3f);
 }
 
-void Wave::Update(float deltaTime, Input* pInput)
+void Wave::Update(float deltaTime)
 {
-	GameMode::Update(deltaTime, pInput);
+	GameMode::Update(deltaTime);
 
     if (PressedJumpKey() || ReleasedJumpKey())
     {

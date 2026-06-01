@@ -6,8 +6,8 @@
 
 #include <iostream>
 
-Cube::Cube()
-	: GameMode()
+Cube::Cube(Input* pInput)
+	: GameMode(pInput)
 {
 	const float jumpHeight{ 2.13f };
 
@@ -16,9 +16,9 @@ Cube::Cube()
 	UpdateParticleSystem();
 }
 
-void Cube::Update(float deltaTime, Input* pInput)
+void Cube::Update(float deltaTime)
 {
-	GameMode::Update(deltaTime, pInput);
+	GameMode::Update(deltaTime);
 
 	if (IsOnGround() && std::abs(GetAngle()) > 0.1f)
 	{

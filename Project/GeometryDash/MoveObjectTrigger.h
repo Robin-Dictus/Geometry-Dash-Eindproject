@@ -9,6 +9,12 @@ class MoveObjectTrigger final : public Trigger
 {
 public:
 	explicit MoveObjectTrigger(float xPos, Player* pPlayer, Vector2f* positionRef, const Vector2f& targetPosition, float duration);
+	explicit MoveObjectTrigger(const MoveObjectTrigger&) = default;
+	explicit MoveObjectTrigger(MoveObjectTrigger&&) = default;
+
+	MoveObjectTrigger& operator=(const MoveObjectTrigger&) = default;
+	MoveObjectTrigger& operator=(MoveObjectTrigger&&) = default;
+
 	~MoveObjectTrigger();
 	
 	void Update(float deltaTime) override;

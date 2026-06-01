@@ -6,6 +6,12 @@ class SpinningFire final : public Obstacle
 {
 public:
 	explicit SpinningFire(const Vector2f& position, int id, const std::string& svgPath);
+	explicit SpinningFire(const SpinningFire&) = default;
+	explicit SpinningFire(SpinningFire&&) = default;
+
+	SpinningFire& operator=(const SpinningFire&) = delete;
+	SpinningFire& operator=(SpinningFire&&) = delete;
+
 	~SpinningFire() override;
 
 	virtual void Draw() const override;

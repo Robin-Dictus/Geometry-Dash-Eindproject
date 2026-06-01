@@ -10,9 +10,14 @@ class Player;
 class DashOrb : public Orb
 {
 public:
-	DashOrb(const Vector2f& position, Texture* texture, Level* pLevel, Sprite* animation);
+	explicit DashOrb(const Vector2f& position, Texture* texture, Level* pLevel, Sprite* animation);
+	explicit DashOrb(const DashOrb&) = default;
+	explicit DashOrb(DashOrb&&) = default;
 	
 	DashOrb& operator=(DashOrb& other);
+	DashOrb& operator=(DashOrb&& other) = default;
+
+	~DashOrb() = default;
 
 	void Update(float deltaTime = 0.f) override;
 	void Draw() const override;

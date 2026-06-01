@@ -274,7 +274,16 @@ void Level::Reset()
 		foreground->Reset();
 	}
 
-	m_BgMusic->Resume();
+	if (m_BgMusic->IsPlaying())
+	{
+		m_BgMusic->Stop();
+		m_BgMusic->Play(false);
+	}
+
+	else
+	{
+		m_BgMusic->Resume();
+	}
 }
 
 #pragma region Update objects

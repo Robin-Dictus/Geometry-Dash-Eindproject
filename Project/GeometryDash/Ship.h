@@ -9,10 +9,10 @@ class Input;
 class Ship final : public GameMode
 {
 public:
-	Ship();
+	explicit Ship(Input* pInput);
 
 	void Draw() const override;
-	void Update(float deltaTime, Input* pInput) override;
+	void Update(float deltaTime) override;
 
 	void ExecuteBehaviour(float deltaTime = 0.f) override;
 	void HandleGravity(float deltaTime) override;

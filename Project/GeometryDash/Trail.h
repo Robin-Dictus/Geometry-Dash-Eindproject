@@ -2,10 +2,10 @@
 #include "Line.h"
 #include <vector>
 
-struct Trail
+struct Trail final
 {
 public:
-	Trail(float thickness, const Color4f& color);
+	explicit Trail(float thickness, const Color4f& color);
 
 	void Update(float velocity);
 	void Draw(const Vector2f& position, bool scaleDown = true) const;

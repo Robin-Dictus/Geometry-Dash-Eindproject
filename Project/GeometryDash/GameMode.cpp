@@ -10,7 +10,8 @@
 float GameMode::m_GRAVITYSTRENGTH{ 3888.f };
 const SDL_Scancode GameMode::m_JumpKey{ SDL_SCANCODE_SPACE };
 
-GameMode::GameMode()
+GameMode::GameMode(Input* pInput)
+	: m_pInput{ pInput }
 {
 	const float scaling{ Level::GetCellSize() / 50.f };
 
@@ -27,15 +28,8 @@ GameMode::~GameMode()
 {
 }
 
-GameMode& GameMode::operator=(GameMode& other)
+void GameMode::Update(float deltaTime)
 {
-	return other;
-}
-
-void GameMode::Update(float deltaTime, Input* pInput)
-{
-	m_pInput = pInput;
-
 	if (m_IsMini)
 	{
 		m_Radius = m_MiniRadius;
@@ -66,14 +60,14 @@ void GameMode::Update(float deltaTime, Input* pInput)
 		m_EffectTrail.Reset(GetPosition());
 	}
 
-	HandleInput(pInput, deltaTime);
+	HandleInput(deltaTime);
 	HandleGravity(deltaTime);
 
 	HandleRotation(deltaTime);
 
 }
 
-void GameMode::HandleInput(Input* pInput, float deltaTime)
+void GameMode::HandleInput(float deltaTime)
 {
 	if (IsHoldingJumpKey() && m_CanJumpOnHold)
 	{

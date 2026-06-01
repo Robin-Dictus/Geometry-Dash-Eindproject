@@ -12,7 +12,13 @@ class Texture;
 class Orb
 {
 public:
-	Orb(const Vector2f& position, Texture* texture);
+	explicit Orb(const Vector2f& position, Texture* texture);
+	explicit Orb(const Orb&) = default;
+	explicit Orb(Orb&&) = default;
+
+	Orb& operator=(const Orb&) = delete;
+	Orb& operator=(Orb&&) = delete;
+
 	virtual ~Orb();
 
 	Vector2f GetPosition() const;

@@ -7,16 +7,14 @@ class Texture;
 class Sprite;
 class Level;
 
-class GreenOrb : public JumpOrb
+class GreenOrb final : public JumpOrb
 {
 public:
-	GreenOrb(const Vector2f& position, Texture* texture, Level* level);
-	~GreenOrb();
-
+	explicit GreenOrb(const Vector2f& position, Texture* texture, Level* level);
+	
 	void ExecuteEffect() override;
 
 private:
 	Texture* m_pTexture;
 	const float m_TargetHeight{ 2.1f };
-	static int m_NumInstances;
 };

@@ -3,19 +3,16 @@
 #include "Texture.h"
 #include <vector>
 
-struct PlatformData
-{
-	int sizeX;
-	int sizeY;
-
-	float gridPosX;
-	float gridPosY;
-};
-
-class PlatformManager
+class PlatformManager final
 {
 public:
 	explicit PlatformManager(Level* pLevel);
+	explicit PlatformManager(const PlatformManager&) = default;
+	explicit PlatformManager(PlatformManager&&) = default;
+
+	PlatformManager& operator=(const PlatformManager&) = delete;
+	PlatformManager& operator=(PlatformManager&&) = delete;
+
 	~PlatformManager();
 
 private:

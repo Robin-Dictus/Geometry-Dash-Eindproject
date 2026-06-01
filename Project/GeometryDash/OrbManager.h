@@ -26,10 +26,16 @@ struct OrbData
 	OrbType type;
 };
 
-class OrbManager
+class OrbManager final
 {
 public:
-	OrbManager(Level* pLevel);
+	explicit OrbManager(Level* pLevel);
+	explicit OrbManager(const OrbManager&) = default;
+	explicit OrbManager(OrbManager&&) = default;
+
+	OrbManager& operator=(const OrbManager&) = delete;
+	OrbManager& operator=(OrbManager&&) = delete;
+
 	~OrbManager();
 
 private:

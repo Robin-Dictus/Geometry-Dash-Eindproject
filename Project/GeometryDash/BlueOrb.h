@@ -6,12 +6,11 @@ class Player;
 class Texture;
 class Sprite;
 
-class BlueOrb : public JumpOrb
+class BlueOrb final: public JumpOrb
 {
 public:
-	BlueOrb(const Vector2f& position, Texture* texture, Level* level);
-	~BlueOrb();
-
+	explicit BlueOrb(const Vector2f& position, Texture* texture, Level* level);
+	
 	void ExecuteEffect() override;
 
 private:

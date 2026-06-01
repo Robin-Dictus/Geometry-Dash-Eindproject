@@ -4,12 +4,14 @@
 class CubePortal final : public GamemodePortal
 {
 public:
+	explicit CubePortal() = delete;
 	explicit CubePortal(const Vector2f& position, Player* pPlayer, Texture* pTexture, float rotation);
-	~CubePortal();
+	explicit CubePortal(const CubePortal&) = default;
+	explicit CubePortal(CubePortal&&) = default;
 
-	CubePortal& operator=(CubePortal& other);
+	CubePortal& operator=(const CubePortal& other) = delete;
+	CubePortal& operator=(CubePortal&&) = delete;
 
-private:
-	static int m_NUMINSTANCES;
+	~CubePortal() = default;
 };
 

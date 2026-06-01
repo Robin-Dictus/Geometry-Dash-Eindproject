@@ -14,7 +14,7 @@ public:
         Orange = 1
     };
 
-    Teleportal(const Vector2f& bluePosition, const Vector2f& orangePosition, Player* pPlayer, Texture* pTexture, float rotation = 0.f, float rotationOrange = 0.f);
+    explicit Teleportal(const Vector2f& bluePosition, const Vector2f& orangePosition, Player* pPlayer, Texture* pTexture, float rotation = 0.f, float rotationOrange = 0.f);
 
     void Draw() const override;
     void Update(float deltaTime) override;

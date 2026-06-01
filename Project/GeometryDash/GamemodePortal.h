@@ -6,7 +6,7 @@
 class GamemodePortal : public Portal
 {
 public:
-	GamemodePortal(const Vector2f& position, Player* pPlayer, Texture* pTexture, float rotation, Player::Mode mode);
+	explicit GamemodePortal(const Vector2f& position, Player* pPlayer, Texture* pTexture, float rotation, Player::Mode mode);
 
 	void ExecuteEffect() override;
 

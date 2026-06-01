@@ -7,8 +7,8 @@
 #include "Level.h"
 #include <iostream>
 
-Robot::Robot()
-	: GameMode()
+Robot::Robot(Input* pInput)
+	: GameMode(pInput)
 {
 	m_JumpStrength = std::sqrt(2.f * GameMode::GetGravityStrength() * Level::GetCellSize() * 0.75f);
 
@@ -55,9 +55,9 @@ void Robot::Draw() const
 	}
 }
 
-void Robot::Update(float deltaTime, Input* pInput)
+void Robot::Update(float deltaTime)
 {
-	GameMode::Update(deltaTime, pInput);
+	GameMode::Update(deltaTime);
 
 	m_PositionReference = Vector2f{ GetPosition().x + 10.f, GetPosition().y };
 

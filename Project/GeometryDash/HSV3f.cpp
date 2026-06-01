@@ -1,22 +1,32 @@
 #include "pch.h"
-#include "HSV4f.h"
+#include "HSV3f.h"
 #include <cmath>
 
-HSV4f::HSV4f(const Color4f& color)
-	: HSV4f{ ColorToHsv(color) }
+HSV3f::HSV3f(const Color4f& color)
+	: HSV3f{ ColorToHsv(color) }
 {
 }
 
-HSV4f::HSV4f(float hue, float saturation, float value)
+HSV3f::HSV3f(float hue, float saturation, float value)
 	: hue{ hue }
 	, saturation{ saturation }
 	, value{ value }
 {
 }
 
-HSV4f HSV4f::ColorToHsv(const Color4f& color)
+HSV3f::HSV3f(const HSV3f& rhs)
 {
-	HSV4f hsv{};
+	if (&rhs != this)
+	{
+		hue = rhs.hue;
+		saturation = rhs.saturation;
+		value = rhs.value;
+	}
+}
+
+HSV3f& HSV3f::ColorToHsv(const Color4f& color)
+{
+	HSV3f hsv{};
 
 	hsv.maximum = std::max({ color.r, color.g, color.b });
 
@@ -57,7 +67,7 @@ HSV4f HSV4f::ColorToHsv(const Color4f& color)
 	return hsv;
 }
 
-Color4f HSV4f::HsvToColor(const HSV4f& hsv)
+Color4f HSV3f::HsvToColor(const HSV3f& hsv)
 {
 	Color4f color{};
 
@@ -115,12 +125,12 @@ Color4f HSV4f::HsvToColor(const HSV4f& hsv)
 	return color;
 }
 
-Color4f HSV4f::HsvToColor()
+Color4f HSV3f::HsvToColor()
 {
 	return HsvToColor(*this);
 }
 
-HSV4f& HSV4f::operator=(const HSV4f& rhs)
+HSV3f& HSV3f::operator=(const HSV3f& rhs)
 {
 	this->hue = rhs.hue;
 	this->saturation = rhs.saturation;
@@ -132,7 +142,7 @@ HSV4f& HSV4f::operator=(const HSV4f& rhs)
 	return *this;
 }
 
-bool HSV4f::operator==(const HSV4f& rhs)
+bool HSV3f::operator==(const HSV3f& rhs)
 {
 	return
 		this->hue			== rhs.hue &&
@@ -140,7 +150,7 @@ bool HSV4f::operator==(const HSV4f& rhs)
 		this->value			== rhs.value;
 }
 
-bool HSV4f::operator!=(const HSV4f& rhs)
+bool HSV3f::operator!=(const HSV3f& rhs)
 {
 	return
 		this->hue			!= rhs.hue ||
@@ -148,12 +158,9 @@ bool HSV4f::operator!=(const HSV4f& rhs)
 		this->value			!= rhs.value;
 }
 
-HSV4f HSV4f::ZeroHSV()
+HSV3f& HSV3f::ZeroHSV()
 {
-	return HSV4f
-	{
-		0.f,
-		0.f,
-		0.f
-	};
+	HSV3f zeroHsv{ 0.f, 0.f, 0.f };
+
+	return zeroHsv;
 }

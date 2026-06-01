@@ -6,10 +6,7 @@ class Player;
 class ElectricLine final : public Obstacle
 {
 public:
-	explicit ElectricLine() = default;
 	explicit ElectricLine(const Vector2f& firstPosition, const Vector2f& secondPosition);
-
-	ElectricLine& operator=(const ElectricLine& rhs) = delete;
 
 	virtual bool IsColliding(Player* player) const override;
 	virtual Rectf GetRect() const override;

@@ -5,7 +5,7 @@
 class Camera
 {
 public:
-	Camera(float screenWidth, float screenHeight);
+	explicit Camera(float screenWidth, float screenHeight);
 
 	void Aim(float levelW, float levelH, const Vector2f& trackCenter);
 	void Reset();

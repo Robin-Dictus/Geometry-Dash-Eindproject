@@ -7,17 +7,24 @@ class Level;
 class Input;
 class Sprite;
 
-class Spider : public GameMode
+class Spider final : public GameMode
 {
 public:
-	explicit Spider(Level* pLevel);
+	explicit Spider() = default;
+	explicit Spider(Level* pLevel, Input* pInput);
+	explicit Spider(const Spider&) = delete;
+	explicit Spider(Spider&&) = delete;
+
+	Spider& operator=(const Spider&) = delete;
+	Spider& operator=(Spider&&) = delete;
+
 	~Spider();
 
-	void HandleInput(Input* pInput, float deltaTime) override;
+	void HandleInput(float deltaTime) override;
 	void Draw() const override;
 
 	void HandleCurrentState(float deltaTime);
-	void Update(float deltaTime, Input* pInput) override;
+	void Update(float deltaTime) override;
 
 	void Reset() override;
 	void ClearTrail() override;

@@ -7,8 +7,9 @@
 #include "Input.h"
 #include "Sprite.h"
 
-Spider::Spider(Level* pLevel)
-	: m_pLevel{ pLevel }
+Spider::Spider(Level* pLevel, Input* pInput)
+	: GameMode(pInput)
+	, m_pLevel{ pLevel }
 {
 	m_pWalkingSprite = new Sprite{ "spider sheets/walking.png", 3, 5, 1 / 25.f, true };
 	m_pFallingSprite = new Sprite{ "spider sheets/falling.png", 3, 5, 1 / 25.f, true };
@@ -41,9 +42,9 @@ void Spider::Draw() const
 	glPopMatrix();
 }
 
-void Spider::Update(float deltaTime, Input* pInput)
+void Spider::Update(float deltaTime)
 {
-	GameMode::Update(deltaTime, pInput);
+	GameMode::Update(deltaTime);
 
 	HandleCurrentState(deltaTime);
 
@@ -65,7 +66,7 @@ void Spider::Update(float deltaTime, Input* pInput)
 	m_Trail.Update(GetVelocity().x * deltaTime);
 }
 
-void Spider::HandleInput(Input* pInput, float deltaTime)
+void Spider::HandleInput(float deltaTime)
 {
 	if ((PressedJumpKey() || (IsHoldingJumpKey() && m_ReleasedJumpMidair)) && IsOnGround())
 	{
@@ -80,7 +81,7 @@ void Spider::ExecuteBehaviour(float deltaTime = 0.f)
 	{
 		SetGravityFlipped(!IsGravityFlipped());
 		SetCollisionPosition(hit.intersectPoint.y);
-		SetPosition(Vector2f{ hit.intersectPoint.x, hit.intersectPoint.y + GetRadius() * GetGravityScale()});
+		SetPosition(Vector2f{ hit.intersectPoint.x, hit.intersectPoint.y + GetRadius() * static_cast<float>(GetGravityScale()) });
 		m_Trail.StartNewSegment(GetPosition());
 	}
 
@@ -96,7 +97,7 @@ bool Spider::HitAnyPlatform(Level* pLevel)
 	float currentYPos{ 0.f };
 
 	const Vector2f startPos{ GetPosition() };
-	const Vector2f endPos{ startPos + Vector2f{ 0.f, m_RayDistance } * GetGravityScale() };
+	const Vector2f endPos{ startPos + Vector2f{ 0.f, m_RayDistance } * static_cast<float>(GetGravityScale()) };
 
 	bool foundPlatform{ false };
 	bool hasToKillPlayer{ false };
@@ -165,7 +166,7 @@ bool Spider::HitAnyObstacle(Level* pLevel)
 	bool foundPlatform{ false };
 
 	const Vector2f startPos{ GetPosition() };
-	const Vector2f endPos{ startPos + Vector2f{ 0.f, m_RayDistance } * GetGravityScale() };
+	const Vector2f endPos{ startPos + Vector2f{ 0.f, m_RayDistance } * static_cast<float>(GetGravityScale()) };
 
 	for (Obstacle* obstacle : pLevel->GetObstacles())
 	{

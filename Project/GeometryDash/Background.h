@@ -11,9 +11,13 @@ class Background final
 public:
 	explicit Background() = default;
 	explicit Background(Player* pPlayer, Texture* pTexture);
-	~Background();
+	explicit Background(const Background&) = delete;
+	explicit Background(Background&&) = delete;
 
-	Background& operator=(const Background& rhs) = delete;
+	Background& operator=(const Background&) = default;
+	Background& operator=(Background&&) = delete;
+
+	~Background();
 
 	void Draw() const;
 	void Update(float deltaTime);

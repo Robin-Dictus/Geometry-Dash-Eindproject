@@ -4,8 +4,8 @@
 
 #include <iostream>
 
-Ufo::Ufo()
-	: GameMode()
+Ufo::Ufo(Input* pInput)
+	: GameMode(pInput)
 {
 	m_JumpPower = std::sqrt(2.f * GameMode::GetGravityStrength() * (m_JumpHeight * Level::GetCellSize()));
 }
@@ -28,14 +28,14 @@ void Ufo::ExecuteBehaviour(float deltaTime)
 	SetVelocity(Vector2f{ GetVelocity().x, m_JumpPower });
 }
 
-void Ufo::Update(float deltaTime, Input* pInput)
+void Ufo::Update(float deltaTime)
 {
-	GameMode::Update(deltaTime, pInput);
+	GameMode::Update(deltaTime);
 
 	SetHavingEffect(true);
 }
 
-void Ufo::HandleInput(Input* pInput, float deltaTime)
+void Ufo::HandleInput(float deltaTime)
 {
 	if (PressedJumpKey())
 	{

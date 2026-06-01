@@ -9,6 +9,12 @@ class Pad
 public:
 	explicit Pad(const Vector2f& position, Level* level, Texture* texture, bool flipped = false);
 	explicit Pad(float x, float y, Level* level, Texture* texture);
+	explicit Pad(const Pad&) = default;
+	explicit Pad(Pad&&) = default;
+
+	Pad& operator=(const Pad&) = delete;
+	Pad& operator=(Pad&&) = delete;
+
 	virtual ~Pad() = default;
 
 	void Draw() const;
@@ -47,5 +53,4 @@ private:
 	float m_JumpPowerRobot{};
 	
 	float m_PixelSize{ Level::GetCellSize() };
-
 };

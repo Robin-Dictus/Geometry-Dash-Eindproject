@@ -3,11 +3,12 @@
 #include "SpreadParticleSystem.h"
 #include "Trail.h"
 
-class Cube : public GameMode
+class Cube final : public GameMode
 {
 public:
-	Cube();
-	void Update(float deltaTime, Input* pInput) override;
+	explicit Cube(Input* pInput);
+
+	void Update(float deltaTime) override;
 	void Draw() const override;
 	
 	void ExecuteBehaviour(float deltaTime = 0.f) override;

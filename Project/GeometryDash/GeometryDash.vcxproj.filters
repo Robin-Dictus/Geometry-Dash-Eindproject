@@ -192,7 +192,7 @@
     <ClCompile Include="ForegroundColor.cpp">
       <Filter>Handy Stuff</Filter>
     </ClCompile>
-    <ClCompile Include="HSV4f.cpp">
+    <ClCompile Include="HSV3f.cpp">
       <Filter>Handy Stuff</Filter>
     </ClCompile>
     <ClCompile Include="Input.cpp">
@@ -326,9 +326,6 @@
     <ClInclude Include="Orb.h">
       <Filter>Orbs</Filter>
     </ClInclude>
-    <ClInclude Include="OrbManager.h">
-      <Filter>Orbs</Filter>
-    </ClInclude>
     <ClInclude Include="PurpleOrb.h">
       <Filter>Orbs</Filter>
     </ClInclude>
@@ -342,9 +339,6 @@
       <Filter>Pads</Filter>
     </ClInclude>
     <ClInclude Include="Pad.h">
-      <Filter>Pads</Filter>
-    </ClInclude>
-    <ClInclude Include="PadManager.h">
       <Filter>Pads</Filter>
     </ClInclude>
     <ClInclude Include="PurplePad.h">
@@ -503,7 +497,7 @@
     <ClInclude Include="Input.h">
       <Filter>Handy Stuff</Filter>
     </ClInclude>
-    <ClInclude Include="HSV4f.h">
+    <ClInclude Include="HSV3f.h">
       <Filter>Handy Stuff</Filter>
     </ClInclude>
     <ClInclude Include="Grid.h">
@@ -547,6 +541,12 @@
     </ClInclude>
     <ClInclude Include="Level.h">
       <Filter>Game Loop Stuff</Filter>
+    </ClInclude>
+    <ClInclude Include="PadManager.h">
+      <Filter>Managers</Filter>
+    </ClInclude>
+    <ClInclude Include="OrbManager.h">
+      <Filter>Managers</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
